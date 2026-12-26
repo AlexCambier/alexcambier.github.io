@@ -4,7 +4,7 @@ The personal site of Alexandre Benjamin Cambier: AI and data science projects, e
 
 **[Visit alexcambier.github.io](https://alexcambier.github.io)**
 
-[![The home page of the portfolio](assets/preview.jpg)](https://alexcambier.github.io)
+<a href="https://alexcambier.github.io"><img src="assets/preview.jpg" alt="The top of the home page: name, field and current role" width="480"></a>
 
 ## Projects
 
