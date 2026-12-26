@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
@@ -164,9 +164,10 @@
 
         <div class="subhead reveal" id="course-projects"><h3>Course projects</h3><p>Politecnico di Milano · MSc group work</p></div>
         <div class="mini-grid">
-          <a class="mini reveal" href="#cloud" data-modal="cloud-modal"><span class="card-icon"><svg class="ico"><use href="#i-cloud"/></svg></span><b>Cloud Technologies</b><span>Slides<svg class="ico"><use href="#i-arrow"/></svg></span></a>
-          <a class="mini reveal d1" href="#nrdb" data-modal="nrdb-modal"><span class="card-icon"><svg class="ico"><use href="#i-db"/></svg></span><b>Non-Relational Databases</b><span>Report<svg class="ico"><use href="#i-arrow"/></svg></span></a>
-          <a class="mini reveal d2" href="#mobile" data-modal="mobile-modal"><span class="card-icon"><svg class="ico"><use href="#i-phone"/></svg></span><b>Mobile Technologies</b><span>App demo<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+          <a class="mini reveal" href="#ml" data-modal="ml-modal"><span class="card-icon"><svg class="ico"><use href="#i-chart"/></svg></span><b>Machine Learning</b><span>Slides &amp; notebook<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+          <a class="mini reveal d1" href="#cloud" data-modal="cloud-modal"><span class="card-icon"><svg class="ico"><use href="#i-cloud"/></svg></span><b>Cloud Technologies</b><span>Slides<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+          <a class="mini reveal d2" href="#nrdb" data-modal="nrdb-modal"><span class="card-icon"><svg class="ico"><use href="#i-db"/></svg></span><b>Non-Relational Databases</b><span>Report<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+          <a class="mini reveal d3" href="#mobile" data-modal="mobile-modal"><span class="card-icon"><svg class="ico"><use href="#i-phone"/></svg></span><b>Mobile Technologies</b><span>App demo<svg class="ico"><use href="#i-arrow"/></svg></span></a>
         </div>
       </div>
     </div>
@@ -320,6 +321,15 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
   </div>
 </div>
 
+<div class="modal-overlay" id="ml-modal" role="dialog" aria-modal="true" aria-labelledby="t-ml" aria-hidden="true" onclick="closeModal(event,'ml-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-ml">Machine Learning</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'ml-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
+    <div class="modal-body">
+      <div class="deck" data-dir="assets/projects/machine-learning/slides" data-ext="jpg" data-pdf="assets/projects/machine-learning/slides.pdf" data-title="Machine Learning" data-note="A travel agency for schools is losing repeat clients. We joined data from three departments and trained a model to find who will not come back. Our first score, 0.92, was too good: near-identical trips sat on both sides of the test. Measured properly it is 0.82, and 80% of the trips it ranks as riskiest really left." data-names='["Cover", "The loyalty problem", "Predict and explain", "Three departments", "One hidden ID", "Cleaning values", "Six in ten come back", "Missing data", "Categories that move the needle", "How loud is each numeric feature", "Near-twin trips", "Four contenders", "Random forest", "What shapes a loyal school", "The top drivers, ranked", "Two different schools", "From model to playbook", "Thank you"]'></div>
+      <a class="btn btn-sm" style="margin-top:20px" href="https://github.com/AlexCambier/alexcambier.github.io/blob/main/assets/projects/machine-learning/code/notebook.ipynb" target="_blank" rel="noopener noreferrer">Python notebook<svg class="ico"><use href="#i-out"/></svg></a>
+    </div>
+  </div>
+</div>
 <div class="modal-overlay" id="cloud-modal" role="dialog" aria-modal="true" aria-labelledby="t-cloud" aria-hidden="true" onclick="closeModal(event,'cloud-modal')">
   <div class="modal" onclick="event.stopPropagation()">
     <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-cloud">Cloud Technologies</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'cloud-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>

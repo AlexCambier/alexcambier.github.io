@@ -13,6 +13,7 @@ The personal site of Alexandre Benjamin Cambier: AI and data science projects, e
 | **Keeping LLMs Current** | Master's thesis: seven ways to help a language model answer questions about today | [separate repository](https://github.com/AlexCambier/seriea-agentic-search) |
 | **ITADATAhack 2025** | Two classifiers that predict the category and type of anomalies in HDFS logs, 6th out of 15 in a national hackathon | [slides](assets/projects/itadatahack-2025/slides.pdf) · [Python code](assets/projects/itadatahack-2025/code) |
 | **Bloomberg Data Pipeline** | Screening instruments on Bloomberg and checking the exported data with Excel VBA | [video](assets/projects/bloomberg-data-pipeline/demo.mp4) |
+| **Machine Learning** | Which schools will stop buying trips from a travel agency, and why the first score was too good | [slides](assets/projects/machine-learning/slides.pdf) · [Python notebook](assets/projects/machine-learning/code/notebook.ipynb) |
 | **Cloud Technologies** | A study of 100,000 particle collisions recorded at CERN | [slides](assets/projects/cloud-technologies/slides.pdf) |
 | **Fundamentals of Statistics** | Which audio features and genres go with popularity on Spotify | [slides](assets/projects/fundamentals-of-statistics/slides.pdf) · [R code](assets/projects/fundamentals-of-statistics/code) |
 | **Non-Relational Databases** | Moving the Netflix catalogue into MongoDB and exploring it with queries | [report](assets/projects/non-relational-databases/report.pdf) |
