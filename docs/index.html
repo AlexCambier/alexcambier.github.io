@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandre Benjamin Cambier · AI &amp; Data Science</title>
+<meta name="description" content="Portfolio of Alexandre Benjamin Cambier: AI deployment, data science and business analytics projects.">
+<meta property="og:title" content="Alexandre Benjamin Cambier · Portfolio">
+<meta property="og:description" content="AI Deployment Intern at Sonnedix, with a Master's in Business Analytics &amp; Data Science from Politecnico di Milano. Discover my projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexcambier.github.io/">
+<meta property="og:image" content="https://alexcambier.github.io/images/portrait.jpg">
+<meta name="theme-color" content="#F5F6F8">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1220'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23ffffff'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.06c.53-1 1.82-2.06 3.75-2.06 4 0 4.74 2.63 4.74 6.06V23h-4v-6.5c0-1.56-.03-3.56-2.17-3.56-2.17 0-2.5 1.7-2.5 3.44V23h-4V8.5z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58l-.02-2.25c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.76.08-.75.08-.75 1.2.09 1.83 1.23 1.83 1.23 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.48-1.34-5.48-5.95 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.57.12-3.27 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.7.24 2.96.12 3.27.77.84 1.24 1.9 1.24 3.22 0 4.62-2.81 5.63-5.49 5.93.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .5z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Alexandre Benjamin Cambier, back to top"><span class="brand-mark">AC</span><span class="brand-name">Alexandre Cambier</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="hero-name reveal d1">Alexandre Benjamin <em>Cambier</em></h1>
+        <p class="hero-role reveal d2">AI &amp; Data Science</p>
+        <p class="hero-lede reveal d2">AI Deployment Intern at Sonnedix, with a Master's in Business Analytics &amp; Data Science from Politecnico di Milano and a Business Administration foundation from Bocconi.</p>
+        <div class="hero-actions reveal d3">
+          <a class="btn btn-ink" href="https://www.linkedin.com/in/alexandre-benjamin-cambier/" target="_blank" rel="noopener noreferrer"><svg class="ico ico-fill"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="btn" href="https://github.com/AlexCambier" target="_blank" rel="noopener noreferrer"><svg class="ico ico-fill"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+      <figure class="portrait reveal d2">
+        <div class="portrait-img"><img src="images/portrait.jpg" alt="Portrait of Alexandre Benjamin Cambier" width="720" height="720" fetchpriority="high"></div>
+        <figcaption class="portrait-tag"><i><svg class="ico"><use href="#i-pin"/></svg></i><span><small>Based in</small><b>Milan, Italy</b></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- 01 Experience -->
+  <section class="section" id="experience">
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="sec-title">Experience</h2></div>
+      <div class="roles">
+        <article class="role reveal">
+          <div class="role-top">
+            <div><h3 class="role-title">AI Deployment Intern</h3><p class="role-org">Sonnedix</p></div>
+            <div class="role-when"><b>06/2026 — Present</b>Milan, Italy<br><span class="now-pill">Current role</span></div>
+          </div>
+          <ul class="role-list">
+            <li>Improved the Claude skill that answers technical questions from Jira: developed it against one ticket set, evaluated it on a held-out set with skill evals, then took it live to 1,200+ users, cutting support requests.</li>
+            <li>Built a Claude skill for due diligence that searches agentically across large document sets and flags risks for review.</li>
+            <li>Set up an automated OCR and sorting pipeline over 100+ contracts, and built artifacts on top of it that flag new contracts and pull out their key information (deadlines, payments), with a chatbot answering questions over the full text.</li>
+            <li>Built an application in Python to filter hundreds of Outlook emails by subject and download their bodies and attachments, replacing the manual process of opening each email.</li>
+          </ul>
+        </article>
+        <article class="role reveal">
+          <div class="role-top">
+            <div><h3 class="role-title">Cross-Asset Data Analyst Intern</h3><p class="role-org">Gold Grain Capital</p></div>
+            <div class="role-when"><b>03/2025 — 07/2025</b>Milan, Italy</div>
+          </div>
+          <ul class="role-list">
+            <li>Set up a data pipeline in SQL and Excel joining 2+ data sources, including Bloomberg, and automated its quality checks in VBA, saving ~3 hours/week.</li>
+            <li>Extracted fee data from 12+ product documents (term sheets and final terms) into a structured dataset for regulatory due diligence.</li>
+            <li>Automated client reports in Python, replacing the charts previously built in Excel.</li>
+          </ul>
+          <div class="role-foot">
+            <p>Workflow demo: Bloomberg screening, VBA checks and the Python chart.</p>
+            <a class="btn btn-sm" href="#bloomberg" data-modal="bloomberg-modal"><svg class="ico ico-fill"><use href="#i-play"/></svg>Watch the demo</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Projects -->
+  <section class="section" id="projects">
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title">Selected work</h2><p class="sec-sub">Open a card for the code, slides and demos.</p></div>
+      <div>
+        <article class="feature reveal">
+          <div class="feature-text">
+            <span class="kicker">Master's thesis · Politecnico di Milano</span>
+            <h3>Keeping LLMs Current <span>From NLP to Agentic Search on Serie A</span></h3>
+            <p>A language model stops learning at a fixed date. On its own, it cannot answer a question about today. The thesis compares seven ways to help it, from no search at all to a model that runs its own searches.</p>
+            <div class="feature-actions">
+              <a class="btn" href="https://alexcambier.github.io/seriea-agentic-search/interactive/" target="_blank" rel="noopener noreferrer">Compare systems<svg class="ico arr"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-ghost" href="https://alexcambier.github.io/seriea-agentic-search/defence/" target="_blank" rel="noopener noreferrer">Defence slides<svg class="ico"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+          <div class="fv">
+            <div class="fv-q"><span class="fv-k">One question · 25 May 2026</span><p>“Who coaches the team directly above Cremonese in the Serie A table right now?”</p></div>
+            <ol class="fv-tiers">
+              <li><div><b>Nobody searches</b><span>from memory</span></div><span class="fv-out"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>unknown</span></li>
+              <li><div><b>The engineer decides</b><span>fixed search steps</span></div><span class="fv-out"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>unknown</span></li>
+              <li class="won"><div><b>The model decides</b><span>its own searches</span></div><span class="fv-out"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Di Francesco</span></li>
+            </ol>
+            <div class="fv-score">
+              <span class="fv-k">Best accuracy · all 120 questions</span>
+              <dl>
+                <div><dt>No search</dt><dd>0%</dd></div>
+                <div><dt>Fixed steps</dt><dd>46.3%</dd></div>
+                <div class="won"><dt>Agents</dt><dd>86.3%</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <div class="work-grid">
+          <a class="card reveal" href="#itadatahack" data-modal="itadatahack-modal">
+            <span class="card-icon"><svg class="ico"><use href="#i-trophy"/></svg></span>
+            <span class="kicker">Hackathon · Aug — Sep 2025</span>
+            <h3>ITADATAhack 2025</h3>
+            <p class="card-sub">Data Science Hackathon and Pitch Competition</p>
+            <p class="desc">Built, in a team, two Python Machine Learning classifiers on HDFS logs to predict anomaly category and type. Ranked 6th out of 15 (top 40%) in a national competition.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Classification</span></div>
+            <div class="card-cta">Code, slides &amp; step-by-step walkthrough<i><svg class="ico"><use href="#i-arrow"/></svg></i></div>
+          </a>
+          <a class="card reveal d1" href="#bloomberg" data-modal="bloomberg-modal">
+            <span class="card-icon"><svg class="ico"><use href="#i-chart"/></svg></span>
+            <span class="kicker">Gold Grain Capital · 2025</span>
+            <h3>Bloomberg Data Pipeline</h3>
+            <p class="card-sub">Workflow simulation</p>
+            <p class="desc">A screen recording of the Bloomberg EQS screening and the Excel VBA macro that checks the exported data, plus the Python script that compares a fund with five cybersecurity ETFs.</p>
+            <div class="tags"><span class="tag">Bloomberg</span><span class="tag">Excel VBA</span><span class="tag">Python</span></div>
+            <div class="card-cta">Video demo &amp; notebook<i><svg class="ico"><use href="#i-arrow"/></svg></i></div>
+          </a>
+        </div>
+
+        <div class="subhead reveal" id="course-projects"><h3>Course projects</h3><p>Politecnico di Milano · MSc group work</p></div>
+        <div class="mini-grid">
+          <a class="mini reveal" href="#mobile" data-modal="mobile-modal"><span class="card-icon"><svg class="ico"><use href="#i-phone"/></svg></span><b>Mobile Technologies</b><span>App demo<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+          <a class="mini reveal d1" href="#ml" data-modal="ml-modal"><span class="card-icon"><svg class="ico"><use href="#i-chart"/></svg></span><b>Machine Learning</b><span>Slides &amp; notebook<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+          <a class="mini reveal d2" href="#cloud" data-modal="cloud-modal"><span class="card-icon"><svg class="ico"><use href="#i-cloud"/></svg></span><b>Cloud Technologies</b><span>Slides<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+          <a class="mini reveal d3" href="#nrdb" data-modal="nrdb-modal"><span class="card-icon"><svg class="ico"><use href="#i-db"/></svg></span><b>Non-Relational Databases</b><span>Report<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Skills -->
+  <section class="section" id="skills">
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title">Skills</h2></div>
+      <div class="skill-groups">
+        <div class="skill-group reveal">
+          <p class="kicker">Hard skills</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">LLM Evaluation</span><span class="chip">Claude Code</span></div>
+        </div>
+        <div class="skill-group reveal d1">
+          <p class="kicker">Soft skills</p>
+          <div class="chips"><span class="chip">Stakeholder Management</span><span class="chip">Project Management</span><span class="chip">Public Speaking</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Education -->
+  <section class="section" id="education">
+    <div class="wrap sec-grid">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="sec-title">Education</h2></div>
+      <div class="edu-grid">
+        <article class="edu reveal">
+          <span class="edu-when">09/2025 — 10/2026 · Milan, Italy</span>
+          <h3>Master in Business Analytics and Data Science</h3>
+          <p class="edu-org">Politecnico di Milano</p>
+          <div class="grade"><b>105/110</b></div>
+          <div class="thesis"><div><span class="kicker">Thesis</span><p>“Keeping LLMs Current: From NLP to Agentic Search on Serie A.”</p></div></div>
+        </article>
+        <article class="edu reveal d1">
+          <span class="edu-when">09/2021 — 04/2025 · Milan, Italy</span>
+          <h3>BSc in Business Administration and Management</h3>
+          <p class="edu-org">Università Bocconi</p>
+          <div class="thesis"><div><span class="kicker">Thesis</span><p>“Information Systems in the Context of Mobility: The Yunex Traffic Case.”</p></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div>
+          <span class="kicker">Contact</span>
+          <h2>Get in <em>touch</em></h2>
+          <p>Find me on LinkedIn and GitHub.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-ink" href="https://www.linkedin.com/in/alexandre-benjamin-cambier/" target="_blank" rel="noopener noreferrer"><svg class="ico ico-fill"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="btn" href="https://github.com/AlexCambier" target="_blank" rel="noopener noreferrer"><svg class="ico ico-fill"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>&copy; 2026 Alexandre B. Cambier</span>
+    <a href="#top">Back to top<svg class="ico"><use href="#i-up"/></svg></a>
+  </div>
+</footer>
+
+<!-- ══ MODALS ══ -->
+<div class="modal-overlay" id="bloomberg-modal" role="dialog" aria-modal="true" aria-labelledby="t-bloomberg" aria-hidden="true" onclick="closeModal(event,'bloomberg-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <header class="modal-head"><div><span class="kicker">Gold Grain Capital · Workflow simulation</span><h3 class="modal-title" id="t-bloomberg">Bloomberg Data Pipeline</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'bloomberg-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
+    <div class="modal-body">
+      <div class="block">
+        <span class="label">Bloomberg EQS &amp; VBA workflow</span>
+        <p class="note">This screen recording walks through the Bloomberg EQS screening process used to filter instruments by performance and risk metrics, followed by the Excel VBA macro that automates conditional formatting checks on the exported data.</p>
+        <div class="media-container video-frame"><video controls controlsList="nodownload" oncontextmenu="return false;" preload="metadata" playsinline><source src="videos/bloomberg-data-pipeline.mp4" type="video/mp4">Your browser does not support the video tag.</video></div>
+      </div>
+      <div class="block">
+        <span class="label">Python data visualisation</span>
+        <p class="note">This Python script imports quarterly return data to compare the performance of an analysed fund against the five top-performing cybersecurity ETFs. The output is a line chart that highlights relative trends over time.</p>
+        <div class="notebook-cell"><a href="https://colab.research.google.com/drive/1yq9KfTZP8Wc2UZRd3r15Odt8_4MvFbo5?usp=sharing" target="_blank" rel="noopener noreferrer" class="notebook-colab-header"><div class="colab-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f9ab00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div><div class="colab-info"><span class="colab-title">Interactive Python Notebook</span><span class="colab-desc">Explore the code, run the pipeline, and view real-time results via Google Colab.</span><span class="colab-url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> colab.research.google.com</span></div><div class="colab-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div></a><div class="notebook-header" style="border-top:1px solid var(--border)"><span class="notebook-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> ETF_Comparison.py</span></div><div class="notebook-input"><pre style="margin:0"><code><span class="py-k">import</span> pandas <span class="py-k">as</span> pd
+<span class="py-k">import</span> matplotlib.pyplot <span class="py-k">as</span> plt
+
+<span class="py-c"># Create DataFrame</span>
+df = pd.DataFrame({<span class="py-s">'Quarter'</span>: [<span class="py-s">'Q1 '22'</span>, <span class="py-s">'Q2 '22'</span>, <span class="py-s">'Q3 '22'</span>, <span class="py-s">'Q4 '22'</span>, <span class="py-s">'Q1 '23'</span>, <span class="py-s">'Q2 '23'</span>, <span class="py-s">'Q3 '23'</span>, <span class="py-s">'Q4 '23'</span>, <span class="py-s">'Q1 '24'</span>, <span class="py-s">'Q2 '24'</span>, <span class="py-s">'Q3 '24'</span>, <span class="py-s">'Q4 '24'</span>, <span class="py-s">'Q1 '25'</span>],
+    <span class="py-s">'Analyzed Fund'</span>: [<span class="py-n">-4.88</span>, <span class="py-n">-22.66</span>, <span class="py-n">-5.68</span>, <span class="py-n">-0.74</span>, <span class="py-n">11.86</span>, <span class="py-n">4.79</span>, <span class="py-n">1.62</span>, <span class="py-n">17.63</span>, <span class="py-n">5.84</span>, <span class="py-n">-1.07</span>, <span class="py-n">4.73</span>, <span class="py-n">5.16</span>, <span class="py-n">-3.94</span>],
+    <span class="py-s">'L&G Cyber Security UCITS ETF'</span>: [<span class="py-n">0.95</span>, <span class="py-n">-20.25</span>, <span class="py-n">6.26</span>, <span class="py-n">-15.38</span>, <span class="py-n">11.81</span>, <span class="py-n">6.00</span>, <span class="py-n">3.86</span>, <span class="py-n">10.22</span>, <span class="py-n">4.99</span>, <span class="py-n">-2.16</span>, <span class="py-n">2.14</span>, <span class="py-n">20.08</span>, <span class="py-n">-9.69</span>],
+    <span class="py-s">'First Trust NASDAQ Cybersecurity ETF'</span>: [<span class="py-n">1.02</span>, <span class="py-n">-24.91</span>, <span class="py-n">-2.04</span>, <span class="py-n">-2.47</span>, <span class="py-n">10.49</span>, <span class="py-n">7.26</span>, <span class="py-n">0.39</span>, <span class="py-n">18.38</span>, <span class="py-n">3.86</span>, <span class="py-n">-0.54</span>, <span class="py-n">5.76</span>, <span class="py-n">8.88</span>, <span class="py-n">-5.72</span>],
+    <span class="py-s">'WisdomTree Cybersecurity UCITS ETF'</span>: [<span class="py-n">-5.81</span>, <span class="py-n">-28.48</span>, <span class="py-n">-1.98</span>, <span class="py-n">-14.08</span>, <span class="py-n">21.18</span>, <span class="py-n">6.66</span>, <span class="py-n">5.54</span>, <span class="py-n">24.58</span>, <span class="py-n">0.28</span>, <span class="py-n">-2.26</span>, <span class="py-n">0.53</span>, <span class="py-n">13.30</span>, <span class="py-n">-6.65</span>],
+    <span class="py-s">'Rize Cybersecurity and Data Privacy ETF'</span>: [<span class="py-n">-5.51</span>, <span class="py-n">-22.35</span>, <span class="py-n">-0.81</span>, <span class="py-n">-8.27</span>, <span class="py-n">12.46</span>, <span class="py-n">4.75</span>, <span class="py-n">1.73</span>, <span class="py-n">22.68</span>, <span class="py-n">1.68</span>, <span class="py-n">-4.26</span>, <span class="py-n">3.57</span>, <span class="py-n">8.71</span>, <span class="py-n">-1.01</span>],
+    <span class="py-s">'iShares Digital Security UCITS ETF'</span>: [<span class="py-n">-10.12</span>, <span class="py-n">-20.18</span>, <span class="py-n">-3.07</span>, <span class="py-n">1.35</span>, <span class="py-n">10.48</span>, <span class="py-n">5.37</span>, <span class="py-n">0.45</span>, <span class="py-n">13.94</span>, <span class="py-n">3.05</span>, <span class="py-n">-1.60</span>, <span class="py-n">8.96</span>, <span class="py-n">4.88</span>, <span class="py-n">-5.99</span>]
+})
+pd.set_option(<span class="py-s">'display.width'</span>, <span class="py-n">300</span>)
+df.set_index(<span class="py-s">'Quarter'</span>, inplace=<span class="py-k">True</span>)
+<span class="py-f">print</span>(df.head())
+
+plt.figure(figsize=(<span class="py-n">13</span>, <span class="py-n">5</span>))
+<span class="py-k">for</span> col <span class="py-k">in</span> df.columns:
+    <span class="py-k">if</span> col == <span class="py-s">'Analyzed Fund'</span>:
+      plt.plot(df.index, df[col], linewidth=<span class="py-n">2.5</span>, label=col, zorder=<span class="py-n">3</span>)
+      lower_line = df[col] - <span class="py-n">1</span>
+      plt.fill_between(df.index, lower_line, df[col], alpha=<span class="py-n">0.2</span>, zorder=<span class="py-n">2</span>)
+    <span class="py-k">else</span>:
+      plt.plot(df.index, df[col], linewidth=<span class="py-n">0.5</span>, label=col, zorder=<span class="py-n">1</span>)
+plt.legend()
+plt.title(<span class="py-s">'Yearly Performance with Quarterly Detail'</span>)
+plt.xlabel(<span class="py-s">'Quarter'</span>)
+plt.xticks(rotation=<span class="py-n">45</span>)
+plt.ylabel(<span class="py-s">'Performance (%)'</span>)
+plt.show()</code></pre></div><div class="notebook-output"><span class="output-label">Console Output [1]:</span><div style="overflow-x:auto"><table class="pandas-table"><thead><tr><th>Quarter</th><th>Analyzed Fund</th><th>L&G Cyber Security</th><th>First Trust NASDAQ</th><th>WisdomTree Cyber</th><th>Rize Cyber</th><th>iShares Digital</th></tr></thead><tbody><tr><td>Q1 '22</td><td>-4.88</td><td>0.95</td><td>1.02</td><td>-5.81</td><td>-5.51</td><td>-10.12</td></tr><tr><td>Q2 '22</td><td>-22.66</td><td>-20.25</td><td>-24.91</td><td>-28.48</td><td>-22.35</td><td>-20.18</td></tr><tr><td>Q3 '22</td><td>-5.68</td><td>6.26</td><td>-2.04</td><td>-1.98</td><td>-0.81</td><td>-3.07</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr></tbody></table></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="itadatahack-modal" role="dialog" aria-modal="true" aria-labelledby="t-itadatahack" aria-hidden="true" onclick="closeModal(event,'itadatahack-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <header class="modal-head"><div><span class="kicker">Machine learning classification on HDFS logs</span><h3 class="modal-title" id="t-itadatahack">ITADATAhack 2025</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'itadatahack-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
+    <div class="modal-body">
+      <section class="cs" id="caseStudy" aria-label="Step-by-step walkthrough">
+        <span class="label">Step-by-step walkthrough</span>
+        <p class="cs-lead">HDFS stores large files across many machines, and every operation leaves a trace: a row of numbers. The challenge was to read those numbers and tell whether something had gone wrong, and what. Our team of three finished 6th out of 15.</p>
+        <table class="cs-over">
+          <thead><tr><td></td><th scope="col">Task 1</th><th scope="col">Task 2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Question</th><td>What kind of problem is it?</td><td>Which exact fault is it?</td></tr>
+            <tr><th scope="row">Answers</th><td>5 categories</td><td>15 types</td></tr>
+            <tr><th scope="row">Training data</th><td>119,860 traces</td><td>140,824 traces</td></tr>
+            <tr><th scope="row">Model</th><td>Random Forest</td><td>Five LightGBM models, averaged</td></tr>
+          </tbody>
+        </table>
+        <nav class="cs-nav" id="csNav" aria-label="Walkthrough">
+          <div class="cs-tasks" id="csTasks"><button type="button" aria-pressed="true">Task 1: kind of problem</button><button type="button" aria-pressed="false">Task 2: exact fault</button></div>
+          <div class="cs-jump" id="csJump"></div>
+        </nav>
+        <div id="csSteps"></div>
+        <div class="cs-end"><button class="btn" id="csOther" type="button">Continue to Task 2</button></div>
+      </section>
+      <section class="cs-files" id="csFiles" aria-label="Slides and full code">
+        <span class="label">Slides and full code</span>
+        <div class="cs-filebar">
+          <div class="cs-view" id="csFileTabs"><button type="button" aria-pressed="true">Slides</button><button type="button" aria-pressed="false">task-1.py</button><button type="button" aria-pressed="false">task-2.py</button></div>
+          <div class="cs-act" id="csAct"></div>
+        </div>
+        <div class="deck" id="csDeck" data-keys="focus" data-dir="slides/itadatahack-2025" data-ext="png" data-title="ITADATAhack 2025" data-names='["Cover", "Team members", "Task 1: the problem", "Task 1: same proportions in training and validation", "Task 1: variables on the same scale", "Task 1: Random Forest and G-Mean", "Task 2: the problem", "Task 2: feature engineering", "Task 2: filling the missing values", "Task 2: oversampling", "Task 2: bagging", "Task 2: LightGBM model", "Thank you"]'></div>
+        <pre class="cs-script" id="csScript" tabindex="0" hidden></pre>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="ml-modal" role="dialog" aria-modal="true" aria-labelledby="t-ml" aria-hidden="true" onclick="closeModal(event,'ml-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-ml">Machine Learning</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'ml-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
+    <div class="modal-body">
+      <div class="deck" data-dir="slides/machine-learning" data-ext="jpg" data-title="Machine Learning" data-note="A travel agency for schools is losing repeat clients. We joined data from three departments and trained a model to find who will not come back. Our first score, 0.92, was too good: near-identical trips sat on both sides of the test. Measured properly it is 0.82. Of the trips it ranks as riskiest, about 8 in 10 really left." data-names='["Cover", "The loyalty problem", "Predict and explain", "Three departments", "One hidden ID", "Cleaning values", "Six in ten come back", "Missing data", "Categories that move the needle", "How loud is each numeric feature", "Near-twin trips", "Four contenders", "Random forest", "What shapes a loyal school", "The top drivers, ranked", "Two different schools", "From model to playbook", "Thank you"]'></div>
+      <a class="btn btn-sm" style="margin-top:20px" href="https://github.com/AlexCambier/alexcambier.github.io/blob/main/projects/machine-learning/notebook.ipynb" target="_blank" rel="noopener noreferrer">Python notebook<svg class="ico"><use href="#i-out"/></svg></a>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="cloud-modal" role="dialog" aria-modal="true" aria-labelledby="t-cloud" aria-hidden="true" onclick="closeModal(event,'cloud-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-cloud">Cloud Technologies</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'cloud-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
+    <div class="modal-body">
+      <div class="deck" data-dir="slides/cloud-technologies" data-ext="png" data-title="Cloud Technologies" data-note="A study of 100,000 particle collisions recorded at CERN, to separate real physical signals from noise." data-names='["Cover", "The challenge", "The objective", "Dataset structure", "Key to the variables", "Questions", "Charge analysis", "Fake data analysis", "Heavy Z-boson mass", "Energy and momentum", "Back-to-back analysis", "Electron pair category", "Conclusions: charge", "Conclusions: energy", "Thank you"]'></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="nrdb-modal" role="dialog" aria-modal="true" aria-labelledby="t-nrdb" aria-hidden="true" onclick="closeModal(event,'nrdb-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-nrdb">Non-Relational Databases</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'nrdb-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
+    <div class="modal-body">
+      <div class="deck" data-dir="slides/non-relational-databases" data-ext="png" data-title="Non-Relational Databases" data-note="A project report on moving the Netflix catalogue into MongoDB, a non-relational database, and exploring it with queries." data-pages="33" data-chapters='[[1, "Cover"], [2, "Contents"], [3, "Why non-relational"], [5, "The project"], [6, "Dataset"], [8, "Preparing the data"], [10, "CRUD operations"], [16, "Exploratory queries"], [32, "Conclusion"]]'></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="mobile-modal" role="dialog" aria-modal="true" aria-labelledby="t-mobile" aria-hidden="true" onclick="closeModal(event,'mobile-modal')">
+  <div class="modal modal-app" onclick="event.stopPropagation()">
+    <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-mobile">Mobile Technologies</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'mobile-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
+    <div class="modal-body app" id="appDemo">
+      <div class="app-stage">
+        <div class="app-phone">
+          <video muted playsinline preload="none" poster="images/mobile-technologies.jpg" controlsList="nodownload" src="videos/mobile-technologies.mp4"></video>
+          <button class="app-tap" type="button" data-play aria-label="Play or pause the demo"><svg class="ico"><use href="#i-play"/></svg></button>
+        </div>
+        <button class="btn btn-sm app-exit" type="button" data-full>Exit full screen</button>
+      </div>
+      <div class="app-text">
+        <h4>Aura</h4>
+        <p class="app-lede">An iPhone app for well-being. It brings mood, sleep, activity and the weather together, and gives each day a score.</p>
+        <ol class="app-list">
+          <li><button type="button" data-at="15"><b>Daily score</b><span>One number for the day. Logging a low mood takes it from 51 to 34.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-at="25"><b>Mood calendar</b><span>Every check-in by date, next to that day’s sleep, steps and weather.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-at="36"><b>Trends</b><span>Mood, sleep, steps and heart rate by week, month or year, in the paid plan.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-at="60"><b>Map</b><span>Temperature, rain and UV index around you.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-at="73"><b>Aura AI</b><span>An assistant that answers questions about your own data.</span><i aria-hidden="true"></i></button></li>
+        </ol>
+        <div class="app-act"><button class="btn btn-sm" type="button" data-play>Play</button><button class="btn btn-sm" type="button" data-full>Full screen</button></div>
+        <p class="app-foot">Recorded in the iOS Simulator with a demo account.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="scripts/main.js"></script>
+<script src="scripts/deck.js"></script>
+<script src="scripts/code-viewer.js"></script>
+<script src="scripts/itadatahack.js"></script>
+<script src="scripts/app-demo.js"></script>
+</body>
+</html>
