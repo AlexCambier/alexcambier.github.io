@@ -1,5 +1,5 @@
 // ── Slide decks and reports ──
-// <div class="deck" data-dir data-ext data-pdf data-title data-names='[...]'>: one slide at a time.
+// <div class="deck" data-dir data-ext data-title data-names='[...]'>: one slide at a time.
 // With data-chapters='[[page,"name"],...]' and data-pages it is a report: pages scroll one under the other.
 (function(){
   var ICON={p:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',n:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'};
@@ -13,7 +13,7 @@
       (chap?'<div class="deck-chap" role="group" aria-label="Chapters">'+chap.map(function(c){return '<button type="button" data-to="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>':'')+
       (chap?'<div class="deck-stage deck-pages" tabindex="0" role="region" aria-label="'+o.title+'"></div>'
            :'<div class="deck-stage"><img alt="" width="1600" height="900" decoding="async"><button class="deck-go p" type="button" aria-label="Previous slide">'+ICON.p+'</button><button class="deck-go n" type="button" aria-label="Next slide">'+ICON.n+'</button></div>')+
-      '<div class="deck-bar"><p class="deck-title" aria-live="polite"></p><div class="deck-act"><button class="btn btn-sm" type="button" data-full>Full screen</button><a class="btn btn-sm deck-file" href="'+o.pdf+'" target="_blank" rel="noopener noreferrer">Open PDF</a><a class="btn btn-sm deck-file" href="'+o.pdf+'" download="'+o.title+'.pdf">Download</a></div></div>'+
+      '<div class="deck-bar"><p class="deck-title" aria-live="polite"></p><div class="deck-act"><button class="btn btn-sm" type="button" data-full>Full screen</button></div></div>'+
       (chap?'':'<div class="deck-strip"></div>');
     var stage=d.querySelector('.deck-stage'),title=d.querySelector('.deck-title'),strip=d.querySelector('.deck-strip'),img=chap?null:stage.querySelector('img'),full=d.querySelector('[data-full]'),row=d.querySelector('.deck-chap');
     function centre(list,b){if(b)list.scrollTo({left:b.offsetLeft-list.offsetLeft-(list.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'});}

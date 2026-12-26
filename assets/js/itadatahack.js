@@ -151,14 +151,14 @@
     shown=k;pick(fileTabs,fileTabs.children[k]);deck.hidden=k>0;script.hidden=k===0;
     var url='assets/projects/itadatahack-2025/code/task-'+k+'.py';
     var back=from&&from.isConnected?'<button class="btn btn-sm" type="button" data-back>Back to step '+(Array.prototype.indexOf.call(out.children,from)+1)+'</button>':'';
-    act.innerHTML=back+(k?'<button class="btn btn-sm" type="button">Copy</button><a class="btn btn-sm" href="'+url+'" download>Download</a>':'');
+    act.innerHTML=back+(k?'<button class="btn btn-sm" type="button">Copy</button>':'');
     if(!k)return Promise.resolve();
     return (raw[k]?Promise.resolve(raw[k]):fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();})).then(function(t){
       raw[k]=t;if(shown!==k)return;
       var want=mark?mark.split('\n').map(function(l){return l.trim();}).filter(function(l){return l.length>3;}):[],lines=t.replace(/\s+$/,'').split('\n');
       script.innerHTML=window.hiPython(lines.join('\n')).split('\n').map(function(l,i){return '<span class="l'+(want.indexOf(lines[i].trim())>=0?' on':'')+'">'+(l||' ')+'</span>';}).join('');
       var on=script.querySelector('.on');script.scrollTop=on?on.offsetTop-script.offsetTop-60:0;script.scrollLeft=0;
-    }).catch(function(){script.textContent='The file could not be loaded. Use Download instead.';});
+    }).catch(function(){script.textContent='The file could not be loaded. Please try again.';});
   }
   fileTabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)file(Array.prototype.indexOf.call(fileTabs.children,b));});
   act.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.hasAttribute('data-back')){box.scrollTo({top:top(from)+1,behavior:calm?'auto':'smooth'});return;}if(b&&raw[shown])navigator.clipboard.writeText(raw[shown]).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1800);});});

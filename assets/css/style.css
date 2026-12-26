@@ -323,7 +323,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .deck.full .deck-chap button{color:#A7B0C2}.deck.full .deck-chap [aria-current]{color:#fff;border-color:#82AAFF}
 .deck.full .deck-pages{height:auto;padding:0}
 .deck.full .deck-pages img{max-width:1000px}
-.deck.full .deck-file{display:none}
 .block-gap{margin-top:40px}
 @media(hover:none){.deck-go{display:none}.deck.full .deck-go{display:none}}
 @media(max-width:640px){
