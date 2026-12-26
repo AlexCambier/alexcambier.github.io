@@ -306,12 +306,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cs-jump button{flex:1;padding:9px 0 12px;text-align:left;font:500 13.5px/1.3 var(--sans);color:var(--muted);transition:color .25s}
 .cs-jump [aria-current]{color:var(--ink)}
 .cs-jump i{position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 0;transition:transform .2s linear}
-.cs-step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 52px;align-items:center;padding:44px 0 26px;border-bottom:1px solid var(--line)}
+.cs-step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 52px;align-items:start;padding:44px 0 26px;border-bottom:1px solid var(--line)}
 .cs-step h4{font:400 31px/1.12 var(--serif);letter-spacing:-.01em;margin-bottom:12px}
 .cs-step .cs-key-line{font-size:17px;line-height:1.55;color:var(--ink);margin-bottom:12px}
 .cs-step p{font-size:15px;line-height:1.6;color:var(--ink-2)}
 .cs-fig{margin:0;font-size:14px;color:var(--ink-2);min-width:0}
-.cs-fig figcaption{font:600 14.5px/1.45 var(--sans);color:var(--ink);margin-bottom:14px}
+.cs-fig .cs-cap{font:600 14.5px/1.45 var(--sans);color:var(--ink);margin-bottom:14px}
 .cs-fig .cs-src{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted)}
 .cs-fig td b{font-weight:500;color:var(--ink)}
 .cs-bar{display:grid;grid-template-columns:var(--w,112px) 1fr 50px;gap:14px;align-items:center;padding:7px 0}
@@ -341,9 +341,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cs-cols i{height:100%;background:#A9B6EC;transform-origin:0 100%;transform:scaleY(var(--v));transition:transform .8s var(--ease);transition-delay:calc(var(--i)*35ms)}
 .cs-cols i:first-child{background:var(--accent)}
 .cs-cols.after i{transform:none}
-.cs-code{grid-column:1/-1;min-width:0}
-.cs-code summary{width:max-content;padding:8px 0;cursor:pointer;font-size:14px;font-weight:500;color:var(--accent-2)}
-.cs-code pre{margin:8px 0 12px;padding:18px 20px;border-radius:12px;background:var(--code-bg);color:var(--code-ink);font:12.5px/1.7 var(--mono);overflow-x:auto}
+.cs-view{display:flex;gap:20px}
+.cs-view button{padding:7px 0;border-bottom:2px solid transparent;font:500 14px/1.3 var(--sans);color:var(--muted);transition:color .2s,border-color .2s}
+.cs-view button:hover{color:var(--ink)}
+.cs-view [aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
+.cs-fig .cs-view{margin-bottom:16px}
+.cs-pane{animation:cspane .35s var(--ease)}
+.cs-pane[hidden]{display:none}
+@keyframes cspane{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cs-pane pre,.cs-script{margin:0;border-radius:12px;background:var(--code-bg);color:var(--code-ink);font:12.5px/1.7 var(--mono);overflow:auto}
+.cs-pane pre{padding:16px 18px;max-height:330px}
+.cs-more{margin-top:10px;padding:4px 0;font:500 13.5px/1.4 var(--sans);color:var(--accent-2)}
+.cs-more:hover{text-decoration:underline}
+.cs-shot{display:block;width:100%;cursor:zoom-in}
+.cs-shot+.cs-shot{margin-top:10px}
+.cs-shot img,.cs-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line-2);border-radius:10px;background:#fff}
+.cs-filebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-bottom:16px}
+.cs-act{display:flex;flex-wrap:wrap;gap:8px}
+.cs-frame{display:block;width:100%}
+.cs-deckbar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cs-deckbar .btn:disabled{opacity:.4}
+.cs-script{padding:18px 0;max-height:560px}
+.cs-script span.l{display:block;min-width:max-content;padding:0 20px;border-left:3px solid transparent}
+.cs-script span.on{background:rgba(130,170,255,.15);border-color:#82AAFF}
 .cs-end{display:flex;justify-content:flex-end;margin-top:22px}
 /* motion: .wait is set only when animations run, and removed when the text or figure comes into view */
 .cs-text,.cs-fig{transition:opacity .6s var(--ease),transform .7s var(--ease)}
@@ -366,6 +386,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .cs-step h4{font-size:28px}.cs-step .cs-key-line{font-size:16px}
   .cs-bar{gap:10px;grid-template-columns:var(--wm,86px) 1fr 46px}.cs-bar.nov{grid-template-columns:var(--wm,86px) 1fr}
   .cs-flow{grid-template-columns:minmax(0,1fr) 16px minmax(0,.9fr) 16px minmax(0,1.1fr);gap:5px;font-size:13px}
+  .cs-pane pre,.cs-script{font-size:11.5px}.cs-script{max-height:440px}
   .cs-flow svg{width:16px}.cs-box{padding:12px 5px}
 }
 
@@ -726,21 +747,18 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
         <div id="csSteps"></div>
         <div class="cs-end"><button class="btn" id="csOther" type="button">Continue to Task 2</button></div>
       </section>
-      <div class="media-grid">
-        <div id="codeViewer" data-files='[{"label":"Task 1.py","src":"assets/codici/Task 1.py"},{"label":"Task 2.py","src":"assets/codici/Task 2.py"}]'>
-          <span class="label">Code</span>
-          <p class="note">Pick a file; “Show all” opens the whole script.</p>
-          <nav class="code-tabs" aria-label="Code files"></nav>
-          <div class="viewer-box" role="region" aria-live="polite" data-collapsed="true"><pre class="viewer-pre" id="codeArea"># Loading file...</pre></div>
-          <div class="code-actions-row"><button class="btn btn-sm" id="toggleBtn" type="button" hidden>Show all</button><button class="btn btn-sm" id="copyBtn" type="button">Copy</button><a class="btn btn-sm btn-ink" id="downloadBtn" href="#" download>Download</a></div>
+      <section class="cs-files" id="csFiles" aria-label="Slides and full code">
+        <span class="label">Slides and full code</span>
+        <div class="cs-filebar">
+          <div class="cs-view" id="csFileTabs"><button type="button" aria-pressed="true">Slides</button><button type="button" aria-pressed="false">Task 1.py</button><button type="button" aria-pressed="false">Task 2.py</button></div>
+          <div class="cs-act" id="csAct"></div>
         </div>
-        <div>
-          <span class="label">Presentation</span>
-          <p class="note">The slides from the final pitch.</p>
-          <div class="media-container pdf-frame"><iframe data-src="assets/presentazioni/itadatahack-2025.pdf#page=1&amp;view=FitPage" title="ITADATAhack 2025 presentation"></iframe></div>
-          <div class="row-actions"><a class="btn btn-sm" href="assets/presentazioni/itadatahack-2025.pdf" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-out"/></svg>Full screen</a><a class="btn btn-sm" href="assets/presentazioni/itadatahack-2025.pdf" download><svg class="ico"><use href="#i-down"/></svg>Download PDF</a></div>
+        <div class="cs-deck" id="csDeck">
+          <button class="cs-frame" type="button" id="csFrame" aria-label="Next slide"><img alt="" width="1600" height="900" decoding="async"></button>
+          <div class="cs-deckbar"><button class="btn btn-sm" type="button" id="csPrev">Previous</button><span id="csPos" aria-live="polite"></span><button class="btn btn-sm" type="button" id="csNext">Next</button></div>
         </div>
-      </div>
+        <pre class="cs-script" id="csScript" tabindex="0" hidden></pre>
+      </section>
     </div>
   </div>
 </div>
@@ -853,19 +871,6 @@ window.hiPython=function(code){
   var esc={'&':'&amp;','<':'&lt;','>':'&gt;'},clean=function(t){return t.replace(/[&<>]/g,function(c){return esc[c];});};
   return code.replace(re,function(m,c,str,k,f,n){var t=c?'c':str?'s':k?'k':f?'f':n?'n':'';return t?'<span class="py-'+t+'">'+clean(m)+'</span>':clean(m);});
 };
-(()=>{const root=document.getElementById('codeViewer');if(!root)return;const PL=10;const files=JSON.parse(root.dataset.files||'[]');const tabs=root.querySelector('.code-tabs');const cE=root.querySelector('#codeArea');const vb=root.querySelector('.viewer-box');const cB=root.querySelector('#copyBtn');const tB=root.querySelector('#toggleBtn');const dB=root.querySelector('#downloadBtn');let raw='',col=true;
-const hiPy=window.hiPython;
-const render=()=>{const l=raw.split('\n');const m=l.length>PL;let srcLines;if(col&&m){srcLines=l.slice(0,PL);srcLines.push('','... (click "Show all" to view the rest of the code) ...');}else{srcLines=l;}const highlighted=hiPy(srcLines.join('\n'));const hLines=highlighted.split('\n');cE.innerHTML=hLines.map((ln,i)=>'<span class="code-line" data-ln="'+(i+1)+'">'+ln+'</span>').join('\n');vb.dataset.collapsed=col&&m?'true':'false';cE.style.maxHeight=col&&m?'220px':'600px';tB.hidden=!m;tB.textContent=col?'Show all':'Show less';};
-const load=async(src)=>{cE.textContent='# Loading file...';raw='';dB.removeAttribute('href');try{const r=await fetch(src,{cache:'no-store'});if(!r.ok)throw 0;raw=await r.text();dB.href=src;render();}catch{cE.textContent='# Error: Cannot load file at: '+src;vb.dataset.collapsed='false';tB.hidden=true;}};
-tabs.innerHTML=files.map((f,i)=>`<button class="code-tab" type="button" data-i="${i}" aria-selected="${i===0}">${f.label}</button>`).join('');
-const sA=i=>tabs.querySelectorAll('.code-tab').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
-tabs.addEventListener('click',e=>{const b=e.target.closest('.code-tab');if(!b)return;const i=+b.dataset.i;sA(i);col=true;load(files[i].src);});
-if(files[0])load(files[0].src);
-cB.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(raw||'');const o=cB.textContent;cB.textContent='Copied!';setTimeout(()=>cB.textContent=o,2000);}catch(e){console.error(e);}});
-tB.addEventListener('click',()=>{col=!col;render();});
-})();
-
-// ── R Code Viewer (Stats) ──
 (()=>{const root=document.getElementById('statsCodeViewer');if(!root)return;const PL=10;const files=JSON.parse(root.dataset.files||'[]');const tabs=root.querySelector('.code-tabs');const cE=document.getElementById('statsCodeArea');const vb=cE.closest('.viewer-box');const cB=document.getElementById('statsCopyBtn');const tB2=document.getElementById('statsToggleBtn');const dB=document.getElementById('statsDownloadBtn');let raw2='',col2=true;
 const hiR=(code)=>{return code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 .replace(/(#.*$)/gm,'<span class="py-c">$1</span>')
@@ -896,58 +901,60 @@ tB2.addEventListener('click',()=>{col2=!col2;render2();});
   function cols(h){return '<div class="cs-cols after" aria-hidden="true">'+h.map(function(v,i){return '<i style="--v:'+v/100+';--i:'+i+'"></i>';}).join('')+'</div>';}
   function flow(a,mid,c){var n=mid.length;return '<div class="cs-flow"><div class="cs-box">'+a+'</div>'+ARROW.replace('N',1)+'<div class="cs-stack">'+mid.map(function(m,i){return '<div class="cs-box" style="--i:'+(i+2)+'">'+m+'</div>';}).join('')+'</div>'+ARROW.replace('N',n+2)+'<div class="cs-box out" style="--i:'+(n+3)+'">'+c+'</div></div>';}
   function src(t){return '<p class="cs-src">'+t+'</p>';}
+  var DECK='assets/presentazioni/itadatahack-2025/',PDF='assets/presentazioni/itadatahack-2025.pdf';
+  var NAMES=['title','the team','the problem in Task 1','same proportions in training and validation','variables on the same scale','Random Forest and G-Mean','the problem in Task 2','feature engineering','filling the missing values','oversampling','bagging','the LightGBM model','thank you'];
 
   var TASKS=[[
-    {nav:'Data',title:'Understand the data',
+    {nav:'Data',view:'Chart',slides:[3],title:'Understand the data',
      key:'Each trace has 12 numbers, such as its duration, reads and writes, and one label: normal, or one of four kinds of problem.',
      why:'Seven traces in ten are normal. Always answering “no anomaly” would be right 71% of the time and catch nothing, so the rare cases needed special care.',
      cap:'Share of traces by category',
      fig:bar('No anomaly',71,'71.0%',1)+bar('Network',14.7,'14.7%')+bar('Data',10,'10.0%')+bar('Process',2.9,'2.9%')+bar('System',1.3,'1.3%'),
      code:'train = pd.read_csv("training_categoria.dsv", sep=";")\n\nX = train.drop(["TRACE_ID", "ANOMALY", "ANOMALY_CATEGORY"], axis=1)\ny = train["ANOMALY_CATEGORY"]'},
-    {nav:'Preparation',title:'Split and scale',
+    {nav:'Preparation',view:'Chart',slides:[4,5],title:'Split and scale',
      key:'We learned from 80% of the labelled traces and kept 20% aside to check the model on cases it had never seen.',
      why:'Both parts keep the same mix of categories. We also put every feature on a common scale, since some are single digits and others reach hundreds of billions.',
      cap:'How we split the 119,860 labelled traces',
      fig:'<div class="cs-split"><div><i></i><b>95,888</b>Training</div><div><i></i><b>23,972</b>Validation</div></div>',
      code:'X_train, X_val, y_train, y_val = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nX_test = scaler.transform(test.drop("TRACE_ID", axis=1))'},
-    {nav:'Model',title:'Train a Random Forest',
+    {nav:'Model',view:'Diagram',slides:[6],title:'Train a Random Forest',
      key:'A decision tree sorts traces with simple tests, such as “is the duration above this value?”. We combined 300 of them.',
      why:'A single tree tends to memorise its data. Many varied trees make different mistakes, which partly cancel out. Errors on rare categories counted more.',
      cap:'From one trace to one category',
      fig:flow('<b>Trace</b>12 features',['Tree 1','Tree 2','…','Tree 300'],'<b>Category</b>most supported'),
      code:'clf = RandomForestClassifier(\n    n_estimators=300,\n    class_weight="balanced",\n    random_state=42\n)\nclf.fit(X_train, y_train)'},
-    {nav:'Results',title:'Read the results',
+    {nav:'Results',view:'Chart',slides:[6],title:'Read the results',
      key:'The model is dependable on normal traces, network and data problems, and weak on process and system problems.',
      why:'Those two had the fewest examples: 699 and 313 of the 23,972 validation traces. The G-Mean runs from 0 to 1 and falls when traces of a category are missed.',
      cap:'G-Mean by category, validation set',
      fig:bar('No anomaly',100,'1.00',1)+bar('Network',89,'0.89',1)+bar('Data',82,'0.82',1)+bar('Process',50,'0.50')+bar('System',17,'0.17'),
      code:'y_pred = clf.predict(X_val)\n\ngmean = geometric_mean_score(y_val, y_pred, average=\'weighted\')\nprint("G-Mean Weighted:", gmean)'}
   ],[
-    {nav:'Target',title:'Define the target',
+    {nav:'Target',view:'Table',slides:[7],title:'Define the target',
      key:'The four kinds of problem from Task 1 break down into 14 specific faults. With “no anomaly”, that makes 15 answers.',
      why:'The category says where to look; the exact fault says what to repair.',
      cap:'The 14 faults, by category',
      fig:table(['Category','Faults','What happens'],[['Process','killDN, suspendDN','The storage process is stopped or paused'],['Network','slowHDFS, slowDN, disconnectDN','The connection slows down or drops'],['Data','corruptBlk, corruptMeta, lossBlk, lossMeta, cutBlk, cutMeta','File blocks or their metadata are altered, deleted or cut'],['System','panicDN, deadDN, readOnlyDN','The machine crashes or becomes read-only']])+src('DN is a datanode, a machine that stores the files. Blk is a block, one piece of a file.'),
      code:'train = pd.read_csv("training_tipologia.dsv", sep=";")\n\nX = train[feature_cols].copy()\ny = train["ANOMALY_TYPE"].copy()'},
-    {nav:'Features',title:'Build better features',
+    {nav:'Features',view:'Table',slides:[8,9],title:'Build better features',
      key:'We combined existing numbers into five new ones, mostly ratios.',
      why:'Many reads may be normal for a large operation and suspicious for a small one. Ratios put both on equal terms.',
      cap:'The five features we built',
      fig:table(['New feature','How it is computed'],[['Duration per event','Average duration ÷ events'],['Reads per datanode','Reads ÷ datanodes'],['Writes per datanode','Writes ÷ datanodes'],['Remote calls per event','Remote calls ÷ events'],['Events and clients','Events × clients']]),
      code:'df[\'AVG_DURATION_PER_EVENT\'] = df[\'AVG_DURATION\'] / (df[\'NUM_EVENTS\'] + 1e-6)\ndf[\'READ_PER_DN\'] = df[\'READ_OPERATION\'] / (df[\'NUM_DATANODES\'] + 1e-6)\ndf[\'WRITE_PER_DN\'] = df[\'WRITE_OPERATION\'] / (df[\'NUM_DATANODES\'] + 1e-6)\ndf[\'RPC_PER_EVENT\'] = df[\'RPC_OPERATION\'] / (df[\'NUM_EVENTS\'] + 1e-6)\ndf[\'EVENTS_CLIENTS\'] = df[\'NUM_EVENTS\'] * df[\'NUM_CLIENTS\']\n\nimputer = SimpleImputer(strategy=\'median\')\nX = pd.DataFrame(imputer.fit_transform(X), columns=X.columns)'},
-    {nav:'Balance',title:'Balance the classes',
+    {nav:'Balance',view:'Chart',slides:[10],title:'Balance the classes',
      key:'Most faults are rare, so we repeated their traces until all 15 classes were equally frequent.',
      why:'Otherwise a model could overlook them and still seem accurate. We did this on five random samples of 45,000 traces, one per model.',
      cap:'Traces per class',
      fig:'<div class="cs-toggle" role="group" aria-label="Show classes"><button type="button" aria-pressed="false">Before</button><button type="button" aria-pressed="true">After</button></div>'+cols([100,20,2.6,2.3,2.3,2.2,2.2,2.2,2.2,2.2,1.6,1.1,1,.9,.3])+'<div class="cs-legend"><span><i class="hi"></i>No anomaly</span><span><i></i>The 14 faults</span></div>'+src('Approximate heights, read from our slides.'),
      code:'for cls in df_subset[\'target\'].unique():\n    df_cls = df_subset[df_subset[\'target\'] == cls]\n    if len(df_cls) < max_count:\n        df_cls_resampled = resample(df_cls, replace=True, n_samples=max_count, random_state=42+i)\n        df_list.append(df_cls_resampled)\n    else:\n        df_list.append(df_cls)'},
-    {nav:'Models',title:'Combine five models',
+    {nav:'Models',view:'Diagram',slides:[11],title:'Combine five models',
      key:'We trained one LightGBM model per sample. Each gives a probability for every class; we averaged them and kept the highest.',
      why:'Each model builds 300 small trees in sequence, every one correcting those before it. Averaging five makes the answer depend less on any one sample.',
      cap:'From one trace to one fault',
      fig:flow('<b>Trace</b>20 features',['Model 1','Model 2','Model 3','Model 4','Model 5'],'<b>Fault</b>most likely on average'),
      code:'# Inside the loop, once per model\nmodel.fit(X_balanced, y_balanced)\npred_probs += model.predict_proba(X_test)\n\n# After the loop: average, then keep the most likely class\npred_probs /= n_models\ny_test_pred = le.inverse_transform(np.argmax(pred_probs, axis=1))'},
-    {nav:'Signals',title:'See what mattered',
+    {nav:'Signals',view:'Chart',slides:[12],title:'See what mattered',
      key:'Time is the strongest signal: four of the five most used features measure duration.',
      why:'Two of the features we built made the top ten, one of them in fourth place.',
      cap:'Features the model used most',
@@ -986,11 +993,26 @@ tB2.addEventListener('click',()=>{col2=!col2;render2();});
     jump.querySelector('i').style.transform='scaleX('+done+')';
   }
   function top(el){return box.scrollTop+el.getBoundingClientRect().top-box.getBoundingClientRect().top-nav.offsetHeight;}
+  // Each step can show its picture, its code or its slide in the same place
+  function views(s,i){
+    return '<div class="cs-view" role="group" aria-label="Show for this step">'+[s.view,'Code',s.slides.length>1?'Slides':'Slide'].map(function(n,k){return '<button type="button" aria-pressed="'+(k===0)+'">'+n+'</button>';}).join('')+'</div>'+
+      '<div class="cs-pane"><p class="cs-cap">'+s.cap+'</p>'+s.fig+'</div>'+
+      '<div class="cs-pane" hidden><pre tabindex="0">'+window.hiPython(s.code)+'</pre><button class="cs-more" type="button" data-step="'+i+'">Find it in the full script</button></div>'+
+      '<div class="cs-pane" hidden>'+s.slides.map(function(n){return '<button class="cs-shot" type="button" data-slide="'+n+'" aria-label="Enlarge slide '+n+'"><img data-src="'+DECK+n+'.png" alt="Slide '+n+' of our presentation: '+NAMES[n-1]+'" width="1600" height="900"></button>';}).join('')+'</div>';
+  }
+  function pick(group,b){Array.prototype.forEach.call(group.children,function(x){x.setAttribute('aria-pressed',x===b);});return Array.prototype.indexOf.call(group.children,b);}
+  function turn(b){
+    var fig=b.closest('.cs-fig'),panes=fig.querySelectorAll('.cs-pane');
+    if(!fig.style.minHeight)fig.style.minHeight=fig.offsetHeight+'px'; // the page must not jump
+    var k=pick(b.parentNode,b);
+    panes.forEach(function(p,i){p.hidden=i!==k;});
+    panes[k].querySelectorAll('img[data-src]').forEach(function(m){m.src=m.dataset.src;m.removeAttribute('data-src');});
+  }
   function render(){
     playing++;
     for(var i=0;i<tabs.length;i++)tabs[i].setAttribute('aria-pressed',i===task);
     jump.innerHTML=TASKS[task].map(function(s){return '<button type="button">'+s.nav+'</button>';}).join('')+'<i></i>';
-    out.innerHTML=TASKS[task].map(function(s,i){return '<article class="cs-step"><div class="cs-text"><h4>'+(i+1)+'. '+s.title+'</h4><p class="cs-key-line">'+s.key+'</p><p>'+s.why+'</p></div><figure class="cs-fig"><figcaption>'+s.cap+'</figcaption>'+s.fig+'</figure><details class="cs-code"><summary>Python code</summary><pre tabindex="0">'+window.hiPython(s.code)+'</pre></details></article>';}).join('');
+    out.innerHTML=TASKS[task].map(function(s,i){return '<article class="cs-step"><div class="cs-text"><h4>'+(i+1)+'. '+s.title+'</h4><p class="cs-key-line">'+s.key+'</p><p>'+s.why+'</p></div><figure class="cs-fig">'+views(s,i)+'</figure></article>';}).join('');
     out.querySelectorAll('.cs-fig').forEach(function(f){f.querySelectorAll('.cs-bar').forEach(function(b,i){b.style.setProperty('--i',i);});});
     other.textContent=task===0?'Continue to Task 2':'Back to Task 1';
   }
@@ -1006,13 +1028,44 @@ tB2.addEventListener('click',()=>{col2=!col2;render2();});
     box.scrollTo({top:top(out.children[Array.prototype.indexOf.call(jump.children,b)])+1,behavior:calm?'auto':'smooth'});
   });
   out.addEventListener('click',function(e){
-    var b=e.target.closest('.cs-toggle button');if(!b)return;
-    playing++;balance(b.closest('.cs-step'),b===b.parentNode.lastElementChild);
+    var b=e.target.closest('button');if(!b)return;
+    if(b.closest('.cs-toggle')){playing++;balance(b.closest('.cs-step'),b===b.parentNode.lastElementChild);}
+    else if(b.closest('.cs-view'))turn(b);
+    else if(b.dataset.slide){from=b.closest('.cs-step');file(0);slide(+b.dataset.slide);reach();}
+    else if(b.dataset.step){from=b.closest('.cs-step');file(task+1,TASKS[task][+b.dataset.step].code).then(reach);}
   });
   box.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(follow);}},{passive:true});
-  render();follow();
+  // Full material: the whole deck and the two scripts
+  var fileTabs=document.getElementById('csFileTabs'),act=document.getElementById('csAct'),deck=document.getElementById('csDeck'),script=document.getElementById('csScript'),img=deck.querySelector('img'),before=document.getElementById('csPrev'),after=document.getElementById('csNext'),at=1,raw={},shown=0,from=null;
+  function reach(){var f=document.getElementById('csFiles');box.scrollTo({top:box.scrollTop+f.getBoundingClientRect().top-box.getBoundingClientRect().top-20,behavior:calm?'auto':'smooth'});}
+  function slide(n){
+    at=n;img.src=DECK+n+'.png';img.alt='Slide '+n+' of our presentation: '+NAMES[n-1];
+    document.getElementById('csPos').textContent=n+' / '+NAMES.length;
+    before.disabled=n===1;after.disabled=n===NAMES.length;
+  }
+  function file(k,mark){
+    shown=k;pick(fileTabs,fileTabs.children[k]);deck.hidden=k>0;script.hidden=k===0;
+    var url=k?'assets/codici/Task '+k+'.py':PDF;
+    var back=from&&from.isConnected?'<button class="btn btn-sm" type="button" data-back>Back to step '+(Array.prototype.indexOf.call(out.children,from)+1)+'</button>':'';
+    act.innerHTML=back+(k?'<button class="btn btn-sm" type="button">Copy</button>':'<a class="btn btn-sm" href="'+PDF+'" target="_blank" rel="noopener noreferrer">Open PDF</a>')+'<a class="btn btn-sm" href="'+url+'" download>Download</a>';
+    if(!k)return Promise.resolve();
+    return (raw[k]?Promise.resolve(raw[k]):fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();})).then(function(t){
+      raw[k]=t;if(shown!==k)return;
+      var want=mark?mark.split('\n').map(function(l){return l.trim();}).filter(function(l){return l.length>3;}):[],lines=t.replace(/\s+$/,'').split('\n');
+      script.innerHTML=window.hiPython(lines.join('\n')).split('\n').map(function(l,i){return '<span class="l'+(want.indexOf(lines[i].trim())>=0?' on':'')+'">'+(l||' ')+'</span>';}).join('');
+      var on=script.querySelector('.on');script.scrollTop=on?on.offsetTop-script.offsetTop-60:0;script.scrollLeft=0;
+    }).catch(function(){script.textContent='The file could not be loaded. Use Download instead.';});
+  }
+  fileTabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)file(Array.prototype.indexOf.call(fileTabs.children,b));});
+  before.addEventListener('click',function(){slide(at-1);});
+  after.addEventListener('click',function(){slide(at+1);});
+  document.getElementById('csFrame').addEventListener('click',function(){slide(at%NAMES.length+1);});
+  deck.addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&at<NAMES.length)slide(at+1);if(e.key==='ArrowLeft'&&at>1)slide(at-1);});
+  act.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.hasAttribute('data-back')){box.scrollTo({top:top(from)+1,behavior:calm?'auto':'smooth'});return;}if(b&&raw[shown])navigator.clipboard.writeText(raw[shown]).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1800);});});
+
+  render();follow();file(0);
   // Start the animations when the window opens, not while it is hidden
-  new MutationObserver(function(){if(modal.classList.contains('active')&&!seen){watch();follow();}}).observe(modal,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(function(){if(modal.classList.contains('active')&&!img.getAttribute('src')){slide(1);watch();follow();}}).observe(modal,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body>
