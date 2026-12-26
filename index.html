@@ -260,7 +260,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .viewer-pre{margin:0;padding:18px;color:var(--code-ink);font:12.5px/1.7 var(--mono);white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:220px;transition:max-height .5s var(--ease)}
 .viewer-box[data-collapsed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(to bottom,rgba(14,20,32,0),var(--code-bg));pointer-events:none}
 .code-line{display:block;padding:0 6px;margin:0 -6px;border-radius:4px;transition:background .3s,box-shadow .3s}
-.code-line-hl{background:rgba(130,170,255,.15);box-shadow:inset 3px 0 0 #82AAFF}
 .code-actions-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .py-k{color:#C792EA}.py-s{color:#C3E88D}.py-c{color:#6C7891;font-style:italic}.py-n{color:#F78C6C}.py-f{color:#82AAFF}
 
@@ -287,50 +286,77 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pandas-table tr:last-child td{border-bottom:0}
 .pandas-table th:first-child,.pandas-table td:first-child{text-align:left;color:var(--accent);font-weight:600}
 
-/* walkthrough (ITADATAhack) */
-.wt-wrap{display:none;margin-top:40px}
-.wt-wrap.active{display:block}
-.wt-steps{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;padding-bottom:6px}
-.wt-step-btn{flex:none;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:500 13px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.wt-step-btn:hover{color:var(--ink);border-color:var(--line-2)}
-.wt-step-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
-.wt-card{background:var(--wash);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:14px}
-.wt-card-step{font:500 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.wt-card-title{font:400 28px/1.1 var(--serif);margin-bottom:8px}
-.wt-card-code{display:inline-block;font:12px/1.4 var(--mono);color:var(--accent-2);background:var(--accent-tint);padding:5px 10px;border-radius:8px;margin-bottom:12px}
-.wt-card-desc{font-size:14.5px;line-height:1.7;color:var(--ink-2)}
-.wt-snippet{margin-top:14px;border-radius:12px;overflow:hidden;background:var(--code-bg)}
-.wt-snippet-header{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--code-bar);font:500 11.5px/1 var(--mono);color:#AEB8CC}
-.wt-snippet-dot{width:7px;height:7px;border-radius:50%;background:#82AAFF}
-.wt-snippet-pre{margin:0;padding:14px 16px;font:12.5px/1.7 var(--mono);color:var(--code-ink);overflow-x:auto;white-space:pre}
-.wt-tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;overflow-x:auto;margin-bottom:14px}
-.wt-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
-.wt-tbl th{padding:8px 10px;text-align:left;font:600 11px/1 var(--mono);color:var(--ink);background:var(--wash);border-bottom:1px solid var(--line-2);white-space:nowrap}
-.wt-tbl td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink-2);font-family:var(--mono)}
-.wt-tbl .dim{opacity:.2}.wt-tbl .strike{opacity:.35;text-decoration:line-through}
-.wt-tbl .row-train{background:rgba(59,130,246,.06)}.wt-tbl .row-val{background:rgba(251,146,60,.07)}
-.wt-cat-DataLoss{color:#ef4444;font-weight:700}.wt-cat-NetworkErr{color:#f59e0b;font-weight:700}
-.wt-cat-Normal{color:#22c55e;font-weight:700}.wt-cat-SlowWrite{color:#8b5cf6;font-weight:700}
-.wt-encoded{color:#16a34a;font-weight:700}
-.wt-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font:400 12px/1 var(--sans);color:var(--muted)}
-.wt-legend span{display:flex;align-items:center;gap:6px}
-.wt-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.wt-nav{display:flex;justify-content:space-between;margin-top:8px}
-.wt-nav button{height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:500 14px/1 var(--sans);transition:background .2s,border-color .2s}
-.wt-nav button:hover:not(:disabled){border-color:var(--ink-2)}
-.wt-nav button:disabled{opacity:.35;cursor:default}
-.wt-nav .wt-next{background:var(--ink);border-color:var(--ink);color:#fff}
-.wt-nav .wt-next:hover:not(:disabled){background:#1B2538}
-.wt-forest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.wt-tree{padding:14px;border-radius:12px;background:var(--wash);border:1px solid var(--line);text-align:center}
-.wt-tree-icon{font-size:28px;margin-bottom:4px}.wt-tree-label{font:600 11px/1 var(--mono);color:var(--muted)}
-.wt-tree-rule{font:400 11px/1.4 var(--sans);color:var(--muted);margin-top:6px}
-.wt-gmean-box{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--wash);border:1px solid var(--line)}
-.wt-gmean-label{font:400 12px/1 var(--sans);color:var(--muted);margin-bottom:6px}
-.wt-gmean-val{font:400 34px/1 var(--serif);color:var(--ink)}
-.wt-gmean-sub{font:400 13px/1 var(--sans);color:var(--muted);margin-left:8px}
-.wt-note{margin-top:14px;padding:11px 14px;border-radius:10px;background:#FFFBEB;border:1px solid #FCD34D;font:400 12.5px/1.5 var(--sans);color:#92400E}
-.wt-pill{padding:3px 10px;border-radius:16px;font:600 11px/1 var(--sans);border:1px solid}
+/* ITADATAhack walkthrough */
+.wk{margin-bottom:48px}
+.wk-lead{font-size:16.5px;line-height:1.65;color:var(--ink-2);margin-bottom:20px}
+.wk-tasks{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--wash);margin-bottom:20px}
+.wk-tasks button{padding:11px 18px;border-radius:999px;font:500 14px/1.2 var(--sans);color:var(--ink-2);transition:background .2s,color .2s}
+.wk-tasks button:hover{color:var(--ink)}
+.wk-tasks button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--sh-1)}
+.wk-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;margin:0 0 20px;padding:0}
+.wk-steps button{display:block;width:100%;padding:12px 0 4px;border-top:3px solid var(--line);text-align:left;font:500 13.5px/1.3 var(--sans);color:var(--muted);transition:border-color .25s,color .2s}
+.wk-steps button:hover{color:var(--ink)}
+.wk-steps .done{border-color:var(--accent)}
+.wk-steps [aria-current]{color:var(--ink)}
+.wk-stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center;min-height:344px}
+.wk-in{animation:wkin .4s var(--ease)}
+@keyframes wkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wk-count{font-size:14px;color:var(--muted);margin-bottom:10px}
+.wk-title{font:400 33px/1.12 var(--serif);letter-spacing:-.01em;margin-bottom:14px}
+.wk-text{font-size:16px;line-height:1.68;color:var(--ink-2)}
+.wk-text+.wk-text{margin-top:12px}
+.wk-fig{margin:0;padding:24px 28px;border-radius:var(--r);background:var(--wash);min-height:300px;display:flex;flex-direction:column;justify-content:center;font-size:14px;color:var(--ink-2)}
+.wk-fig figcaption{margin-top:20px;font-size:13px;line-height:1.5;color:var(--muted)}
+.wk-kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.wk-kv b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.wk-ans{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:13px 16px;border-radius:12px;background:var(--accent);color:#fff;font-weight:500}
+.wk-dots{display:grid;gap:5px}
+.wk-dots i{aspect-ratio:1;border-radius:50%;background:var(--accent)}
+.wk-dots .b{background:#93A5EE}.wk-dots .c{background:#C3C9D6}
+.wk-dots .o{background:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.wk-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px}
+.wk-key span{display:inline-flex;align-items:center;gap:8px}
+.wk-key i{width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.wk-key .b{background:#93A5EE}.wk-key .c{background:#C3C9D6}.wk-key .o{background:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.wk-bar{display:grid;grid-template-columns:118px 1fr 42px;gap:12px;align-items:center;padding:4px 0}
+.wk-bar u{display:block;height:12px;border-radius:6px;background:var(--line-2);overflow:hidden}
+.wk-bar u i{display:block;height:100%;border-radius:6px;background:var(--accent)}
+.wk-bar b{font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.wk-bar.avg{margin-top:8px;padding-top:15px;border-top:1px solid var(--line-2);color:var(--ink);font-weight:600}
+.wk-bar.two{grid-template-columns:118px 1fr}
+.wk-sub{font-weight:600;color:var(--ink);margin-bottom:6px}
+.wk-sub:not(:first-child){margin-top:20px}
+.wk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wk-chips span{padding:8px 12px;border-radius:999px;background:var(--card);font-size:13.5px;line-height:1.2;color:var(--ink-2)}
+.wk-chips .on{background:var(--accent);color:#fff}
+.wk-sum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:start;text-align:center;font-size:13.5px;line-height:1.35}
+.wk-sum b{display:block;font:400 46px/1 var(--serif);color:var(--ink);margin-bottom:8px}
+.wk-sum em{font:400 30px/46px var(--serif);color:var(--muted)}
+.wk-sum .r b{color:var(--accent)}
+.wk-groups{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center;font-size:13px}
+.wk-groups>div{padding:12px 10px;border-radius:12px;background:var(--card)}
+.wk-groups .wk-dots{margin-bottom:10px;gap:4px}
+.wk-cols{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;align-items:end;height:74px;border-bottom:1px solid var(--line-2)}
+.wk-cols i{border-radius:3px 3px 0 0;background:#93A5EE;min-height:2px}
+.wk-cols i:first-child{background:var(--accent)}
+.wk-code{margin-top:26px;border-top:1px solid var(--line)}
+.wk-code summary{padding:16px 0;cursor:pointer;font-size:14.5px;font-weight:500;color:var(--accent-2);width:max-content}
+.wk-code pre{margin:0;padding:18px 20px;border-radius:12px;background:var(--code-bg);color:var(--code-ink);font:12.5px/1.7 var(--mono);overflow-x:auto}
+.wk-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.wk-nav .btn:disabled{visibility:hidden}
+@media(max-width:760px){
+  .wk{margin-bottom:40px}
+  .wk-tasks{display:flex}
+  .wk-tasks button{flex:1;padding:12px 4px;font-size:13px;letter-spacing:-.01em}
+  .wk-steps{gap:5px;margin-bottom:12px}
+  .wk-steps button{padding:14px 0;font-size:0}
+  .wk-stage{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0}
+  .wk-title{font-size:29px}
+  .wk-fig{padding:20px 18px;min-height:0}
+  .wk-bar{grid-template-columns:104px 1fr 38px;gap:10px}.wk-bar.two{grid-template-columns:104px 1fr}
+  .wk-groups{gap:6px;font-size:12px}.wk-groups>div{padding:8px 6px}.wk-groups .wk-dots{gap:2px}
+  .wk-sum{gap:6px;font-size:12.5px}.wk-sum b{font-size:38px}.wk-sum em{line-height:38px;font-size:24px}
+}
 
 /* responsive */
 @media (max-width:1180px){
@@ -387,13 +413,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .media-container.pdf-mobile{aspect-ratio:auto;height:244px}
   .media-container.pdf-mobile iframe{width:1200px;height:900px;transform:scale(.28);transform-origin:top left}
   .viewer-pre{font-size:11.5px;padding:14px;max-height:180px}
-  .wt-forest-grid{grid-template-columns:1fr}
-  .wt-card{padding:18px}
-  .wt-card-title{font-size:24px}
-  .wt-tbl-wrap{padding:14px 12px}
-  .wt-tbl th{font-size:9.5px;padding:6px}
-  .wt-tbl td{font-size:10px;padding:5px 6px}
-  .wt-snippet-pre{font-size:11px;padding:10px 12px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -677,6 +696,15 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
   <div class="modal" onclick="event.stopPropagation()">
     <header class="modal-head"><div><span class="kicker">Machine learning classification on HDFS logs</span><h3 class="modal-title" id="t-itadatahack">ITADATAhack 2025</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'itadatahack-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
     <div class="modal-body">
+      <section class="wk" id="walkthrough" aria-label="Step-by-step walkthrough">
+        <span class="label">How it works, step by step</span>
+        <p class="wk-lead">Hadoop stores very large files by spreading them over many computers. Every operation leaves a record behind. We taught a program to read those records and say when something went wrong, and what.</p>
+        <div class="wk-tasks" id="wkTasks" role="group" aria-label="Choose a task"><button type="button" aria-pressed="true">Task 1: kind of problem</button><button type="button" aria-pressed="false">Task 2: exact fault</button></div>
+        <ol class="wk-steps" id="wkSteps"></ol>
+        <div id="wkStage" aria-live="polite"></div>
+        <div class="wk-nav"><button class="btn" id="wkPrev" type="button">Back</button><button class="btn btn-ink" id="wkNext" type="button">Next</button></div>
+        <details class="wk-code" id="wkCode"><summary>See the Python for this step</summary><pre tabindex="0"></pre></details>
+      </section>
       <div class="media-grid">
         <div id="codeViewer" data-files='[{"label":"Task 1.py","src":"assets/codici/Task 1.py"},{"label":"Task 2.py","src":"assets/codici/Task 2.py"}]'>
           <span class="label">Code</span>
@@ -691,14 +719,6 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
           <div class="media-container pdf-frame"><iframe data-src="assets/presentazioni/itadatahack-2025.pdf#page=1&amp;view=FitPage" title="ITADATAhack 2025 presentation"></iframe></div>
           <div class="row-actions"><a class="btn btn-sm" href="assets/presentazioni/itadatahack-2025.pdf" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-out"/></svg>Full screen</a><a class="btn btn-sm" href="assets/presentazioni/itadatahack-2025.pdf" download><svg class="ico"><use href="#i-down"/></svg>Download PDF</a></div>
         </div>
-      </div>
-      <div class="wt-wrap" id="wtWrap">
-        <span class="label">Step-by-step walkthrough</span>
-        <p class="note">Interactive visualisation of the ML pipeline applied to a sample dataset.</p>
-        <nav class="wt-steps" id="wtSteps"></nav>
-        <div id="wtCard"></div>
-        <div id="wtTable"></div>
-        <div class="wt-nav"><button id="wtPrev" disabled>&#8592; Back</button><button id="wtNext" class="wt-next">Next &#8594;</button></div>
       </div>
     </div>
   </div>
@@ -806,16 +826,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var a=docum
 document.addEventListener('click',function(e){var t=e.target.closest('[data-modal]');if(t){e.preventDefault();openModal(t.dataset.modal);}});
 
 // ── Code Viewer ──
-(()=>{const root=document.getElementById('codeViewer');if(!root)return;const PL=10;const files=JSON.parse(root.dataset.files||'[]');const tabs=root.querySelector('.code-tabs');const cE=root.querySelector('#codeArea');const vb=root.querySelector('.viewer-box');const cB=root.querySelector('#copyBtn');const tB=root.querySelector('#toggleBtn');const dB=root.querySelector('#downloadBtn');let raw='',col=true;window._codeRaw=function(){return raw;};
-const hiPy=(code)=>{return code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-.replace(/(#.*$)/gm,'<span class="py-c">$1</span>')
-.replace(/"""[\s\S]*?"""|'''[\s\S]*?'''/g,m=>'<span class="py-c">'+m+'</span>')
-.replace(/\b(import|from|as|def|class|return|if|elif|else|for|in|while|try|except|with|raise|pass|break|continue|and|or|not|is|lambda|yield|global|nonlocal|assert|del|True|False|None)\b/g,'<span class="py-k">$1</span>')
-.replace(/\b(print|len|range|int|float|str|list|dict|set|tuple|type|isinstance|enumerate|zip|map|filter|sorted|max|min|sum|abs|round|open|super|input)\b(?=\s*\()/g,'<span class="py-f">$1</span>')
-.replace(/(["'])(?:(?!\1|\\).|\\.)*?\1/g,m=>{if(m.indexOf('py-')>=0)return m;return '<span class="py-s">'+m+'</span>';})
-.replace(/\b(\d+\.?\d*)\b/g,'<span class="py-n">$1</span>')
-.replace(/\.([a-zA-Z_]\w*)\s*\(/g,'.<span class="py-f">$1</span>(')
-.replace(/@(\w+)/g,'<span class="py-k">@$1</span>');};
+// Python highlighting in a single pass, so comments and strings are never coloured twice
+window.hiPython=function(code){
+  var re=/("""[\s\S]*?"""|'''[\s\S]*?'''|#.*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(import|from|as|def|class|return|if|elif|else|for|in|while|try|except|with|raise|pass|break|continue|and|or|not|is|lambda|yield|True|False|None)\b|\b([A-Za-z_]\w*)(?=\()|\b(\d+\.?\d*(?:e-?\d+)?)|([&<>])/g;
+  var esc={'&':'&amp;','<':'&lt;','>':'&gt;'},clean=function(t){return t.replace(/[&<>]/g,function(c){return esc[c];});};
+  return code.replace(re,function(m,c,str,k,f,n){var t=c?'c':str?'s':k?'k':f?'f':n?'n':'';return t?'<span class="py-'+t+'">'+clean(m)+'</span>':clean(m);});
+};
+(()=>{const root=document.getElementById('codeViewer');if(!root)return;const PL=10;const files=JSON.parse(root.dataset.files||'[]');const tabs=root.querySelector('.code-tabs');const cE=root.querySelector('#codeArea');const vb=root.querySelector('.viewer-box');const cB=root.querySelector('#copyBtn');const tB=root.querySelector('#toggleBtn');const dB=root.querySelector('#downloadBtn');let raw='',col=true;
+const hiPy=window.hiPython;
 const render=()=>{const l=raw.split('\n');const m=l.length>PL;let srcLines;if(col&&m){srcLines=l.slice(0,PL);srcLines.push('','... (click "Show all" to view the rest of the code) ...');}else{srcLines=l;}const highlighted=hiPy(srcLines.join('\n'));const hLines=highlighted.split('\n');cE.innerHTML=hLines.map((ln,i)=>'<span class="code-line" data-ln="'+(i+1)+'">'+ln+'</span>').join('\n');vb.dataset.collapsed=col&&m?'true':'false';cE.style.maxHeight=col&&m?'220px':'600px';tB.hidden=!m;tB.textContent=col?'Show all':'Show less';};
 const load=async(src)=>{cE.textContent='# Loading file...';raw='';dB.removeAttribute('href');try{const r=await fetch(src,{cache:'no-store'});if(!r.ok)throw 0;raw=await r.text();dB.href=src;render();}catch{cE.textContent='# Error: Cannot load file at: '+src;vb.dataset.collapsed='false';tB.hidden=true;}};
 tabs.innerHTML=files.map((f,i)=>`<button class="code-tab" type="button" data-i="${i}" aria-selected="${i===0}">${f.label}</button>`).join('');
@@ -845,242 +863,98 @@ cB.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ra
 tB2.addEventListener('click',()=>{col2=!col2;render2();});
 })();
 
-// ── Walkthrough Engine (Task 1 + Task 2) ──
+// ── ITADATAhack walkthrough ──
 (function(){
-  var activeTask=0, step=0;
+  var stage=document.getElementById('wkStage');if(!stage)return;
+  var tasks=document.getElementById('wkTasks').children,list=document.getElementById('wkSteps'),code=document.querySelector('#wkCode pre'),prev=document.getElementById('wkPrev'),next=document.getElementById('wkNext');
+  var task=0,step=0;
 
-  // ═══ TASK 1 STEPS ═══
-  var STEPS1=[
-    {icon:"\ud83d\udccb",title:"Original Dataset",sub:"training_categoria.dsv",desc:"This is the starting dataset. Each row is an HDFS trace with 12 numeric features and a target column ANOMALY_CATEGORY with 5 classes: sys, proc, net, data, and no_anomaly. The training set has 119,860 rows and the test set 29,999.",
-     code:'train = pd.read_csv("training_categoria.dsv", sep=";")\ntest = pd.read_csv("test_categoria.dsv", sep=";")'},
-    {icon:"\u2702\ufe0f",title:"Separate X and y",sub:"train.drop([...]) \u2192 X, y",desc:"Split the \"questions\" from the \"answers\". TRACE_ID, ANOMALY and ANOMALY_CATEGORY are removed from the features. ANOMALY_CATEGORY becomes the target y. The remaining 12 numeric columns become the input X.",
-     code:'X = train.drop(["TRACE_ID", "ANOMALY", "ANOMALY_CATEGORY"], axis=1)\ny = train["ANOMALY_CATEGORY"]'},
-    {icon:"\ud83d\udd22",title:"Label Encoding",sub:"LabelEncoder().fit_transform(y)",desc:"Computers work with numbers, not words. Each of the 5 categories is mapped to an integer: data \u2192 0, net \u2192 1, no_anomaly \u2192 2, proc \u2192 3, sys \u2192 4. The order is alphabetical.",
-     code:'le = LabelEncoder()\ny = le.fit_transform(y)'},
-    {icon:"\ud83d\udcca",title:"Train / Validation Split",sub:"train_test_split(80% / 20%)",desc:"The data is split: 80% for training (blue) and 20% for validation (orange). Stratification ensures every category is proportionally represented in both parts.",
+  // Small drawing helpers
+  function rep(n,f){var s='';for(var i=0;i<n;i++)s+=f(i);return s;}
+  function dots(cols,n,cls){return '<div class="wk-dots" style="grid-template-columns:repeat('+cols+',1fr)" aria-hidden="true">'+rep(n,function(i){var c=cls(i);return c?'<i class="'+c+'"></i>':'<i></i>';})+'</div>';}
+  function bar(name,v,label,cls){return '<div class="wk-bar '+(cls||'')+'"><span>'+name+'</span><u><i style="width:'+v+'%"></i></u>'+(label?'<b>'+label+'</b>':'')+'</div>';}
+  function kv(k,v){return '<div class="wk-kv"><span>'+k+'</span><b>'+v+'</b></div>';}
+  function cols(h){return '<div class="wk-cols" aria-hidden="true">'+h.map(function(v){return '<i style="height:'+v+'%"></i>';}).join('')+'</div>';}
+  function cap(t){return '<figcaption>'+t+'</figcaption>';}
+
+  var TASKS=[
+  [
+    {tab:'The records',title:'Start from solved examples',
+     text:['Each record describes one operation with 12 numbers, such as how long it took and how much it read.','We had 119,860 records with the right answer attached: normal, or one of four kinds of problem (network, data, process, system).'],
+     fig:kv('Events','10')+kv('Reads','2')+kv('Writes','1')+kv('Computers involved','1')+'<div class="wk-ans"><span>Right answer</span><span>System problem</span></div>'+cap('An invented record, showing 4 of the 12 numbers.'),
+     code:'train = pd.read_csv("training_categoria.dsv", sep=";")\n\nX = train.drop(["TRACE_ID", "ANOMALY", "ANOMALY_CATEGORY"], axis=1)\ny = train["ANOMALY_CATEGORY"]'},
+    {tab:'The hidden part',title:'Hide one record in five',
+     text:['The program learns from 80% of the records. We keep the other 20% out of its sight, to test it later on cases it has never met.','Both parts contain the same mix of normal records and problems, so the test is fair.'],
+     fig:dots(20,100,function(i){return i%20>15?'o':'';})+'<div class="wk-key"><span><i></i>95,888 to learn from</span><span><i class="o"></i>23,972 kept for the test</span></div>',
      code:'X_train, X_val, y_train, y_val = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)'},
-    {icon:"\u2696\ufe0f",title:"Standard Scaling",sub:"StandardScaler()",desc:"Features have different scales. Scaling brings everything to a comparable range (mean=0, std=1). The scaler is fitted only on the training set and then applied to the validation and test sets.",
+    {tab:'Same scale',title:'Put the numbers on one scale',
+     text:['Durations run into the hundreds of billions, while other values stay small. Side by side, they are hard to compare.','So we rescale each one around its own average. What matters now is whether a value is high or low for its type.'],
+     fig:'<div class="wk-sub">Before</div>'+bar('Longest time',100,'','two')+bar('Average time',5,'','two')+bar('Events',0,'','two')+'<div class="wk-sub">After</div>'+bar('Longest time',70,'','two')+bar('Average time',70,'','two')+bar('Events',70,'','two')+cap('How much each value varies. A sketch of the idea.'),
      code:'scaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nX_test = scaler.transform(test.drop("TRACE_ID", axis=1))'},
-    {icon:"\ud83c\udf32",title:"Random Forest",sub:"300 trees voting together",desc:"Imagine 300 \"experts\", each looking at the data from a slightly different angle. Every tree learns simple rules; in the end they all vote and the most-voted category wins. class_weight=\"balanced\" gives extra attention to rare categories like data or net.",
+    {tab:'The vote',title:'Ask 300 decision trees',
+     text:['A decision tree is a chain of yes-or-no questions, like “did it take longer than usual?”. We grow 300, each learning from a different sample of the records.','Every tree gives its opinion, and the answer with the most support wins.'],
+     fig:dots(25,300,function(i){return i<214?'':i<266?'b':'c';})+'<div class="wk-key"><span><i></i>Network: 214</span><span><i class="b"></i>Data: 52</span><span><i class="c"></i>Normal: 34</span></div>'+cap('One dot is one tree. An invented vote, where “network” wins.'),
      code:'clf = RandomForestClassifier(\n    n_estimators=300,\n    class_weight="balanced",\n    random_state=42\n)\nclf.fit(X_train, y_train)'},
-    {icon:"\ud83c\udfaf",title:"Evaluation (G-Mean)",sub:"Weighted G-Mean from precision and recall",desc:"On the 20% held aside, predictions are compared with the true answers. The Weighted G-Mean combines per-class precision and recall, then weights by class frequency. If the model ignores even one rare category, the score drops sharply.",
-     code:'y_pred = clf.predict(X_val)\n\ngmean = geometric_mean_score(y_val, y_pred, average=\'weighted\')\nprint("G-Mean Weighted:", gmean)'},
-    {icon:"\ud83c\udfc1",title:"Final Prediction",sub:"submission.to_csv()",desc:"The trained model is applied to the 29,999 test traces. Numeric predictions are converted back into the original category names and saved as the submission file.",
-     code:'y_test_pred = clf.predict(X_test)\ny_test_pred_labels = le.inverse_transform(y_test_pred)\n\nsubmission = pd.DataFrame({\n    "TRACE_ID": test["TRACE_ID"],\n    "ANOMALY_CATEGORY": y_test_pred_labels\n})\nsubmission.to_csv("submission.dsv", sep=";", index=False)'}
-  ];
+    {tab:'The result',title:'Check it on the hidden records',
+     text:['The score rewards finding every problem of a kind and not raising false alarms. 1 is perfect.','Normal records are almost always recognised. System problems are the hardest: they are only about 1 record in 100, so there was little to learn from.'],
+     fig:bar('Normal',100,'1.00')+bar('Network',89,'0.89')+bar('Data',82,'0.82')+bar('Process',50,'0.50')+bar('System',17,'0.17')+cap('Our real scores on the 23,972 hidden records.'),
+     code:'y_pred = clf.predict(X_val)\n\ngmean = geometric_mean_score(y_val, y_pred, average=\'weighted\')\nprint("G-Mean Weighted:", gmean)'}
+  ],
+  [
+    {tab:'The question',title:'Now name the exact fault',
+     text:['Knowing the kind of problem is not enough to fix it. The second task asks which fault it is, for example a slow system or a damaged file index.','There are 15 possible answers and 140,824 solved examples, each described by 15 numbers.'],
+     fig:'<div class="wk-chips"><span class="on">No anomaly</span>'+['slowHDFS','killDN','corruptMeta','disconnectDN','cutMeta','corruptBlk','cutBlk','lossBlk','lossMeta','slowDN','suspendDN','deadDN','panicDN','readOnlyDN'].map(function(n){return '<span>'+n+'</span>';}).join('')+'</div>'+cap('The 15 answers, named as in the data. DN is a computer that stores files, Blk a piece of a file, Meta the index of the files.'),
+     code:'train = pd.read_csv("training_tipologia.dsv", sep=";")\n\nX = train[feature_cols].copy()\ny = train["ANOMALY_TYPE"].copy()'},
+    {tab:'Better clues',title:'Turn numbers into clues',
+     text:['Twelve reads is a lot for one computer and little for ten. A ratio says more than the raw count, so we add five combined values to the original 15.','Where a number is missing, we fill it with the middle value of its column.'],
+     fig:'<div class="wk-sum"><div><b>12</b>reads</div><em>÷</em><div><b>4</b>computers</div><em>=</em><div class="r"><b>3</b>reads per computer</div></div>'+cap('An example of one of the five new values.'),
+     code:'df[\'AVG_DURATION_PER_EVENT\'] = df[\'AVG_DURATION\'] / (df[\'NUM_EVENTS\'] + 1e-6)\ndf[\'READ_PER_DN\'] = df[\'READ_OPERATION\'] / (df[\'NUM_DATANODES\'] + 1e-6)\ndf[\'WRITE_PER_DN\'] = df[\'WRITE_OPERATION\'] / (df[\'NUM_DATANODES\'] + 1e-6)\ndf[\'RPC_PER_EVENT\'] = df[\'RPC_OPERATION\'] / (df[\'NUM_EVENTS\'] + 1e-6)\ndf[\'EVENTS_CLIENTS\'] = df[\'NUM_EVENTS\'] * df[\'NUM_CLIENTS\']\n\nimputer = SimpleImputer(strategy=\'median\')\nX = pd.DataFrame(imputer.fit_transform(X), columns=X.columns)'},
+    {tab:'Five samples',title:'Draw five different samples',
+     text:['One model can pick up the quirks of the records it saw. We train five, each on its own random sample of 45,000 records.','The samples can overlap, and each keeps the same mix of faults as the whole.'],
+     fig:'<div class="wk-groups">'+rep(5,function(g){return '<div>'+dots(4,24,function(i){var k=(i*[5,7,11,13,17][g]+g*3)%24;return k<17?'':k<22?'b':'c';})+'45,000</div>';})+'</div>'+cap('Same mix every time, different records.'),
+     code:'n_models = 5\nsubset_size = 45000  # ~1/3 of training data per model\nsss = StratifiedShuffleSplit(n_splits=n_models, train_size=subset_size, random_state=42)'},
+    {tab:'Rare faults',title:'Show rare faults more often',
+     text:['About 7 records in 10 are normal, and some faults hardly ever appear. A program could ignore them and still look good.','In each sample we repeat the rare faults until all 15 answers appear equally often.'],
+     fig:'<div class="wk-sub">Before</div>'+cols([100,20,3,2.6,2.5,2.4,2.4,2.3,2.3,2.2,1.6,1.1,1,.9,.4])+'<div class="wk-sub">After</div>'+cols(rep(15,function(){return '100,';}).split(',').slice(0,15))+cap('One bar per answer; the first is “no anomaly”. Approximate heights, from our slides.'),
+     code:'for cls in df_subset[\'target\'].unique():\n    df_cls = df_subset[df_subset[\'target\'] == cls]\n    if len(df_cls) < max_count:\n        df_cls_resampled = resample(df_cls, replace=True, n_samples=max_count, random_state=42+i)\n        df_list.append(df_cls_resampled)\n    else:\n        df_list.append(df_cls)'},
+    {tab:'The answer',title:'Average the five opinions',
+     text:['Each model builds 300 small trees in a row, and each tree corrects the mistakes of the ones before it. It then says how sure it is of every answer.','We average the five and keep the most likely fault. We did this for 30,001 new records, and the team finished 6th out of 15.'],
+     fig:bar('Model 1',82,'82%')+bar('Model 2',74,'74%')+bar('Model 3',88,'88%')+bar('Model 4',69,'69%')+bar('Model 5',87,'87%')+bar('Average',80,'80%','avg')+cap('An invented case: how sure each model is that the fault is killDN.'),
+     code:'# Inside the loop, once per model\nmodel.fit(X_balanced, y_balanced)\npred_probs += model.predict_proba(X_test)\n\n# After the loop: average, then keep the most likely fault\npred_probs /= n_models\ny_test_pred = le.inverse_transform(np.argmax(pred_probs, axis=1))'}
+  ]];
 
-  // ═══ TASK 2 STEPS ═══
-  var STEPS2=[
-    {icon:"\ud83d\udccb",title:"Load Data",sub:'pd.read_csv("training_tipologia.dsv")',desc:"Load the training (140,824 rows) and test (30,001 rows) files. Select the 15 numeric feature columns and set ANOMALY_TYPE as the target. This task has 15 classes spread across four macro-categories (Data, Proc, Net, Sys) plus no_anomaly.",
-     code:'train = pd.read_csv("training_tipologia.dsv", sep=";")\ntest = pd.read_csv("test_tipologia.dsv", sep=";")\n\nX = train[feature_cols].copy()\ny = train["ANOMALY_TYPE"].copy()\nX_test = test[feature_cols].copy()'},
-    {icon:"\ud83d\udee0\ufe0f",title:"Feature Engineering",sub:"Create 5 new ratio features",desc:"Build new columns by combining existing ones: average duration per event, reads and writes per datanode, RPCs per event, and a cross-feature. These ratios give the model richer signals that raw counts alone cannot provide.",
-     code:'df[\'AVG_DURATION_PER_EVENT\'] = df[\'AVG_DURATION\'] / (df[\'NUM_EVENTS\'] + 1e-6)\ndf[\'READ_PER_DN\'] = df[\'READ_OPERATION\'] / (df[\'NUM_DATANODES\'] + 1e-6)\ndf[\'WRITE_PER_DN\'] = df[\'WRITE_OPERATION\'] / (df[\'NUM_DATANODES\'] + 1e-6)\ndf[\'RPC_PER_EVENT\'] = df[\'RPC_OPERATION\'] / (df[\'NUM_EVENTS\'] + 1e-6)\ndf[\'EVENTS_CLIENTS\'] = df[\'NUM_EVENTS\'] * df[\'NUM_CLIENTS\']'},
-    {icon:"\ud83e\uddf9",title:"Preprocessing",sub:"SimpleImputer + LabelEncoder",desc:"Fill missing values with the median of each column. Then convert the 15 text labels into numbers (0 to 14) so the model can process them.",
-     code:'imputer = SimpleImputer(strategy=\'median\')\nX = pd.DataFrame(imputer.fit_transform(X), columns=X.columns)\nX_test = pd.DataFrame(imputer.transform(X_test), columns=X_test.columns)\n\nle = LabelEncoder()\ny_encoded = le.fit_transform(y)'},
-    {icon:"\ud83c\udfb2",title:"Bagging Strategy",sub:"StratifiedShuffleSplit \u00d7 5",desc:"Instead of one big model, split the data into 5 random subsets of 45,000 rows each. Each subset keeps the same class proportions (stratification). Five different models will each see a different slice of the data.",
-     code:'n_models = 5\nsubset_size = 45000\nsss = StratifiedShuffleSplit(\n    n_splits=n_models,\n    train_size=subset_size,\n    random_state=42\n)'},
-    {icon:"\u2696\ufe0f",title:"Oversampling",sub:"resample() rare classes",desc:"In each subset, rare anomaly types have very few rows. Oversampling duplicates them until every class matches the most common one. The model will not learn to ignore rare types.",
-     code:'max_count = df_subset[\'target\'].value_counts().max()\nfor cls in df_subset[\'target\'].unique():\n    df_cls = df_subset[df_subset[\'target\'] == cls]\n    if len(df_cls) < max_count:\n        df_cls_resampled = resample(\n            df_cls, replace=True,\n            n_samples=max_count\n        )'},
-    {icon:"\ud83d\ude80",title:"Train LightGBM",sub:"LGBMClassifier \u00d7 5 models",desc:"Each subset trains a LightGBM model: a fast gradient-boosted tree algorithm. With 300 trees per model, each new tree corrects the previous one. class_weight=\"balanced\" adds extra focus on rare classes.",
-     code:'model = LGBMClassifier(\n    n_estimators=300,\n    learning_rate=0.05,\n    num_leaves=32,\n    class_weight=\'balanced\',\n    subsample=0.8,\n    colsample_bytree=0.8\n)\nmodel.fit(X_balanced, y_balanced)'},
-    {icon:"\ud83d\uddf3\ufe0f",title:"Soft Voting",sub:"Average probabilities across 5 models",desc:"Each model outputs a probability for every class (for example: 70% no_anomaly, 15% proc_3, 10% sys_1, 5% other). The probabilities from all 5 models are added together and then averaged. The class with the highest average probability is chosen as the final prediction. This approach is more reliable than simply letting each model pick one class and counting votes.",
-     code:'# Each model adds its probabilities\npred_probs += model.predict_proba(X_test)\n\n# Average across all models\npred_probs /= n_models\ny_test_pred = le.inverse_transform(\n    np.argmax(pred_probs, axis=1)\n)'},
-    {icon:"\ud83c\udfc1",title:"Save Predictions",sub:"submission.to_csv()",desc:"The final step: the averaged probabilities have already selected the best class for each of the 30,001 test traces. Now the numeric labels are converted back into the original anomaly type names and saved into a .dsv file ready for submission.",
-     code:'output = pd.DataFrame({\n    "TRACE_ID": test_ids,\n    "ANOMALY_TYPE": y_test_pred\n})\noutput.to_csv("predictions_tipologia.dsv",\n              sep=\';\', index=False)'}
-  ];
-
-  function curSteps(){return activeTask===0?STEPS1:STEPS2;}
-  function taskFile(){return activeTask===0?'Task 1.py':'Task 2.py';}
-
-  // ═══ TASK 1 table data (5 categories, 6 of 12 features shown) ═══
-  var DATA=[
-    {id:"T001",cat:"no_anomaly",ne:42,dur:580,rd:12,wr:8,rpc:20,dn:4},
-    {id:"T002",cat:"sys",ne:10,dur:2200,rd:2,wr:1,rpc:4,dn:1},
-    {id:"T003",cat:"no_anomaly",ne:38,dur:620,rd:10,wr:9,rpc:18,dn:3},
-    {id:"T004",cat:"proc",ne:22,dur:1500,rd:5,wr:3,rpc:8,dn:2},
-    {id:"T005",cat:"no_anomaly",ne:44,dur:550,rd:14,wr:10,rpc:22,dn:5},
-    {id:"T006",cat:"net",ne:18,dur:1800,rd:4,wr:2,rpc:7,dn:2},
-    {id:"T007",cat:"no_anomaly",ne:40,dur:600,rd:11,wr:7,rpc:19,dn:4},
-    {id:"T008",cat:"data",ne:8,dur:950,rd:1,wr:0,rpc:2,dn:1},
-    {id:"T009",cat:"no_anomaly",ne:45,dur:530,rd:13,wr:11,rpc:21,dn:5},
-    {id:"T010",cat:"sys",ne:12,dur:2100,rd:3,wr:1,rpc:5,dn:1},
-    {id:"T011",cat:"no_anomaly",ne:41,dur:590,rd:12,wr:8,rpc:20,dn:4},
-    {id:"T012",cat:"proc",ne:20,dur:1600,rd:6,wr:2,rpc:9,dn:3}
-  ];
-  var TRAIN_IDX=[0,1,3,4,5,6,7,8,10,11],VAL_IDX=[2,9,11];
-  var LMAP1={data:0,net:1,no_anomaly:2,proc:3,sys:4};
-  var CAT_COLORS={no_anomaly:"#22c55e",sys:"#ef4444",proc:"#f59e0b",net:"#8b5cf6",data:"#3b82f6"};
-  var FCOLS1=["ne","dur","rd","wr","rpc","dn"];
-  var FLBL1=["NUM_EVT","AVG_DUR","READ","WRITE","RPC","NUM_DN"];
-
-  function sc1(col,val){var vals=TRAIN_IDX.map(function(i){return DATA[i][col]});var m=vals.reduce(function(a,b){return a+b},0)/vals.length;var s=Math.sqrt(vals.reduce(function(a,b){return a+(b-m)*(b-m)},0)/vals.length);return s===0?"0.00":((val-m)/s).toFixed(2);}
-  function catBadge(c){var col=CAT_COLORS[c]||"#666";return '<span style="color:'+col+';font-weight:700;font-size:11px;background:'+col+'12;border:1px solid '+col+'30;padding:2px 8px;border-radius:12px">'+c+'</span>';}
-
-  // ═══ TASK 2 table data (15 classes, show representative subset) ═══
-  var D2=[
-    {id:"T201",ne:42,dur:580,rd:12,wr:8,rpc:20,dn:4,cli:2,type:"no_anomaly"},
-    {id:"T202",ne:15,dur:2400,rd:3,wr:1,rpc:6,dn:2,cli:1,type:"sys_1"},
-    {id:"T203",ne:38,dur:620,rd:10,wr:9,rpc:18,dn:3,cli:3,type:"no_anomaly"},
-    {id:"T204",ne:8,dur:null,rd:0,wr:0,rpc:2,dn:1,cli:1,type:"data_2"},
-    {id:"T205",ne:44,dur:550,rd:14,wr:10,rpc:22,dn:5,cli:2,type:"no_anomaly"},
-    {id:"T206",ne:20,dur:1800,rd:5,wr:2,rpc:9,dn:2,cli:1,type:"net_1"},
-    {id:"T207",ne:40,dur:600,rd:11,wr:7,rpc:19,dn:4,cli:3,type:"no_anomaly"},
-    {id:"T208",ne:6,dur:950,rd:1,wr:0,rpc:1,dn:1,cli:1,type:"data_1"},
-    {id:"T209",ne:45,dur:530,rd:13,wr:11,rpc:21,dn:5,cli:2,type:"no_anomaly"},
-    {id:"T210",ne:18,dur:2100,rd:4,wr:3,rpc:7,dn:2,cli:1,type:"proc_3"},
-    {id:"T211",ne:41,dur:590,rd:12,wr:8,rpc:20,dn:4,cli:2,type:"no_anomaly"},
-    {id:"T212",ne:22,dur:1700,rd:6,wr:2,rpc:10,dn:3,cli:1,type:"net_2"}
-  ];
-  var T2COL=["ne","dur","rd","wr","rpc","dn","cli"];
-  var T2LBL=["NUM_EVT","AVG_DUR","READ","WRITE","RPC","NUM_DN","CLI"];
-  var T2ENG=["dur_evt","rd_dn","wr_dn","rpc_evt","evt_cli"];
-  var T2ELBL=["DUR/EVT","RD/DN","WR/DN","RPC/EVT","EVT\u00d7CLI"];
-  var T2COLORS={no_anomaly:"#22c55e",sys_1:"#ef4444",sys_2:"#dc2626",proc_1:"#f59e0b",proc_2:"#d97706",proc_3:"#b45309",net_1:"#8b5cf6",net_2:"#7c3aed",data_1:"#3b82f6",data_2:"#2563eb"};
-  var T2MED=620;
-
-  function t2badge(t){var c=T2COLORS[t]||"#666";return '<span style="color:'+c+';font-weight:700;font-size:11px;background:'+c+'12;border:1px solid '+c+'30;padding:2px 8px;border-radius:12px">'+t+'</span>';}
-  function t2eng(r){return {dur_evt:r.dur!==null?(r.dur/(r.ne+1e-6)).toFixed(1):"NaN",rd_dn:(r.rd/(r.dn+1e-6)).toFixed(1),wr_dn:(r.wr/(r.dn+1e-6)).toFixed(1),rpc_evt:(r.rpc/(r.ne+1e-6)).toFixed(2),evt_cli:r.ne*r.cli};}
-
-  // ═══ Highlight code viewer by matching snippet text ═══
-  function highlightCode(s){
-    var cE=document.getElementById('codeArea');
-    var vb=cE?cE.closest('.viewer-box'):null;
-    if(!cE||!vb)return;
-    var st=curSteps();var snippetCode=st[s]?st[s].code:'';
-    if(!snippetCode)return;
-    // Auto-expand
-    var tB=document.getElementById('toggleBtn');
-    if(vb.dataset.collapsed==='true'&&tB){var scrollY=window.scrollY;tB.click();window.scrollTo(0,scrollY);}
-    // Clear old highlights
-    cE.querySelectorAll('.code-line-hl').forEach(function(el){el.classList.remove('code-line-hl');});
-    // Get raw file lines and snippet lines
-    var rawText=window._codeRaw?window._codeRaw():'';
-    if(!rawText)return;
-    var fileLines=rawText.split('\n');
-    var snippetLines=snippetCode.split('\n').filter(function(l){return l.trim().length>0;});
-    // For each snippet line, find matching file line(s) by trimmed content
-    var matchedLineNums=[];
-    snippetLines.forEach(function(sl){
-      var trimmed=sl.trim();
-      if(trimmed.length<3)return;
-      fileLines.forEach(function(fl,idx){
-        if(fl.trim()===trimmed||fl.indexOf(trimmed)>=0||(trimmed.length>10&&fl.trim().indexOf(trimmed.substring(0,Math.min(trimmed.length,30)))>=0)){
-          if(matchedLineNums.indexOf(idx+1)<0)matchedLineNums.push(idx+1);
-        }
-      });
+  function render(){
+    var st=TASKS[task],s=st[step],last=step===st.length-1;
+    for(var i=0;i<tasks.length;i++)tasks[i].setAttribute('aria-pressed',i===task);
+    Array.prototype.forEach.call(list.querySelectorAll('button'),function(b,k){
+      b.textContent=st[k].tab;b.setAttribute('aria-label','Step '+(k+1)+': '+st[k].tab);b.className=k<=step?'done':'';
+      if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
     });
-    // Highlight matched lines
-    var first=null;
-    matchedLineNums.forEach(function(ln){
-      var el=cE.querySelector('.code-line[data-ln="'+ln+'"]');
-      if(el){el.classList.add('code-line-hl');if(!first)first=el;}
-    });
-    // Scroll pre internally
-    if(first){setTimeout(function(){var preRect=cE.getBoundingClientRect();var elRect=first.getBoundingClientRect();var offset=elRect.top-preRect.top+cE.scrollTop-cE.clientHeight*0.82;cE.scrollTo({top:Math.max(0,offset),behavior:'smooth'});},100);}
+    stage.innerHTML='<div class="wk-stage wk-in"><div><p class="wk-count">Step '+(step+1)+' of '+st.length+'</p><h4 class="wk-title">'+s.title+'</h4>'+s.text.map(function(t){return '<p class="wk-text">'+t+'</p>';}).join('')+'</div><figure class="wk-fig">'+s.fig+'</figure></div>';
+    code.innerHTML=window.hiPython(s.code);code.scrollLeft=0;
+    prev.disabled=step===0&&task===0;
+    next.textContent=!last?'Next':task===0?'Go to Task 2':'Start again';
   }
-
-  // ═══ Render step buttons ═══
-  function renderSteps(){var nav=document.getElementById("wtSteps");if(!nav)return;var st=curSteps();nav.innerHTML=st.map(function(s,i){return '<button class="wt-step-btn'+(i===step?' active':'')+'" data-i="'+i+'">'+s.icon+' '+(i+1)+'</button>';}).join("");nav.onclick=function(e){var b=e.target.closest(".wt-step-btn");if(b){step=+b.dataset.i;render();}};}
-
-  // ═══ Render card with inline snippet ═══
-  function hiSnippet(code){return code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/(#.*$)/gm,'<span class="py-c">$1</span>').replace(/\b(import|from|as|def|class|return|if|elif|else|for|in|while|try|except|with|raise|pass|break|continue|and|or|not|is|lambda|yield|True|False|None)\b/g,'<span class="py-k">$1</span>').replace(/\b(print|len|range|int|float|str|list|dict|set|tuple|type|enumerate|zip|map|filter|sorted)\b(?=\s*\()/g,'<span class="py-f">$1</span>').replace(/(["'])(?:(?!\1|\\).|\\.)*?\1/g,function(m){if(m.indexOf('py-')>=0)return m;return '<span class="py-s">'+m+'</span>';}).replace(/\b(\d+\.?\d*)\b/g,'<span class="py-n">$1</span>').replace(/\.([a-zA-Z_]\w*)\s*\(/g,'.<span class="py-f">$1</span>(');}
-
-  function renderCard(){var c=document.getElementById("wtCard");if(!c)return;var st=curSteps();var s=st[step];var snippet='';if(s.code){snippet='<div class="wt-snippet"><div class="wt-snippet-header"><span class="wt-snippet-dot"></span>'+taskFile()+' \u2014 corresponding code</div><pre class="wt-snippet-pre">'+hiSnippet(s.code)+'</pre></div>';}c.innerHTML='<div class="wt-card"><div class="wt-card-step">Step '+(step+1)+' of '+st.length+'</div><div class="wt-card-title">'+s.icon+' '+s.title+'</div><div class="wt-card-code">'+s.sub+'</div><div class="wt-card-desc">'+s.desc+'</div>'+snippet+'</div>';}
-
-  // ═══ TASK 2 table rendering ═══
-  function renderT2(el){
-    if(step===0){
-      var h='<div class="wt-tbl-wrap"><div style="font:400 12px/1 monospace;color:var(--text-tertiary);margin-bottom:8px">training_tipologia.dsv (showing 12 of 140,824 rows, 7 of 15 features)</div><table class="wt-tbl"><thead><tr><th>ID</th>';
-      T2LBL.forEach(function(l){h+='<th>'+l+'</th>';});h+='<th>ANOMALY_TYPE</th></tr></thead><tbody>';
-      D2.forEach(function(r){h+='<tr><td style="opacity:.4">'+r.id+'</td>';T2COL.forEach(function(c){h+='<td style="font-family:monospace;font-size:11px">'+(r[c]===null?'<span style="color:#ef4444;font-style:italic">NaN</span>':r[c])+'</td>';});h+='<td>'+t2badge(r.type)+'</td></tr>';});
-      h+='</tbody></table></div>';el.innerHTML=h;return;
-    }
-    if(step===1){
-      var h='<div class="wt-tbl-wrap"><div style="font:400 12px/1 monospace;color:var(--text-tertiary);margin-bottom:8px">After adding 5 engineered features (15 \u2192 20 columns)</div><table class="wt-tbl" style="font-size:11px"><thead><tr><th>ID</th>';
-      T2LBL.forEach(function(l){h+='<th style="opacity:.4">'+l+'</th>';});T2ELBL.forEach(function(l){h+='<th style="color:var(--accent)">'+l+'</th>';});h+='</tr></thead><tbody>';
-      D2.forEach(function(r){var e=t2eng(r);h+='<tr><td style="opacity:.4;font-size:10px">'+r.id+'</td>';T2COL.forEach(function(c){h+='<td style="opacity:.35;font-family:monospace;font-size:10px">'+(r[c]===null?"NaN":r[c])+'</td>';});T2ENG.forEach(function(c){h+='<td style="font-family:monospace;font-size:11px;background:rgba(59,130,246,.05)">'+(e[c]==="NaN"?'<span style="color:#ef4444">NaN</span>':e[c])+'</td>';});h+='</tr>';});
-      h+='</tbody></table></div>';el.innerHTML=h;return;
-    }
-    if(step===2){
-      var h='<div class="wt-tbl-wrap"><div style="font:400 12px/1 monospace;color:var(--text-tertiary);margin-bottom:8px">NaN replaced with median ('+T2MED+') + 15 labels encoded (0 to 14)</div><table class="wt-tbl"><thead><tr><th>ID</th>';
-      T2LBL.forEach(function(l){h+='<th>'+l+'</th>';});h+='<th style="color:#16a34a">y (enc)</th></tr></thead><tbody>';
-      D2.forEach(function(r){h+='<tr><td style="opacity:.4">'+r.id+'</td>';T2COL.forEach(function(c){var isNull=r[c]===null;var v=isNull?T2MED:r[c];h+='<td style="font-family:monospace;font-size:11px;'+(isNull?'background:rgba(59,130,246,.08);font-weight:700':'')+'">'+(isNull?'<span style="color:#3b82f6">'+v+'</span>':v)+'</td>';});var enc=Object.keys(T2COLORS).sort().indexOf(r.type);h+='<td style="font-family:monospace;font-weight:700;color:#16a34a">'+(enc>=0?enc:'?')+'</td></tr>';});
-      h+='</tbody></table></div>';el.innerHTML=h;return;
-    }
-    if(step===3){
-      var subs=[{l:"Subset 1",r:"T201, T203, T205, T207 ..."},{l:"Subset 2",r:"T202, T204, T206, T208 ..."},{l:"Subset 3",r:"T201, T204, T207, T210 ..."},{l:"Subset 4",r:"T203, T205, T209, T211 ..."},{l:"Subset 5",r:"T206, T207, T211, T212 ..."}];
-      var h='<div class="wt-tbl-wrap"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">';
-      subs.forEach(function(s,i){var hue=210+i*15;h+='<div style="padding:14px 10px;border-radius:10px;background:hsl('+hue+',80%,96%);border:1px solid hsl('+hue+',60%,85%);text-align:center"><div style="font:700 11px/1 sans-serif;color:hsl('+hue+',50%,40%);margin-bottom:4px">'+s.l+'</div><div style="font:400 10px/1.4 monospace;color:#64748b">'+s.r+'</div></div>';});
-      h+='</div><div style="text-align:center;font:400 12px/1 sans-serif;color:var(--text-tertiary);margin-top:12px">Each subset: ~45,000 rows with stratified class proportions across all 15 types</div></div>';el.innerHTML=h;return;
-    }
-    if(step===4){
-      var before={no_anomaly:8200,sys_1:520,proc_3:380,net_1:290,data_2:180,data_1:95};var after={no_anomaly:8200,sys_1:8200,proc_3:8200,net_1:8200,data_2:8200,data_1:8200};
-      function bars(title,data,bal){var mx=8200;var h='<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px"><div style="font:700 11px/1 sans-serif;color:#64748b;margin-bottom:12px;text-align:center">'+title+'</div>';
-      Object.keys(data).forEach(function(k){var v=data[k];var c=bal?"#22c55e":(T2COLORS[k]||"#94a3b8");h+='<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div style="width:65px;font:600 9px/1 sans-serif;color:'+(T2COLORS[k]||"#666")+';text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+k+'</div><div style="flex:1;height:14px;background:#e2e8f0;border-radius:3px;overflow:hidden"><div style="width:'+(v/mx*100)+'%;height:100%;border-radius:3px;background:'+c+'"></div></div><div style="width:34px;font:400 9px/1 monospace;color:#94a3b8">'+v+'</div></div>';});return h+'</div>';}
-      var h='<div class="wt-tbl-wrap"><div style="font:400 11px/1 sans-serif;color:var(--text-tertiary);margin-bottom:8px">Showing 6 of 15 classes for clarity</div><div style="display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center">'+bars("Before",before,false)+'<div style="font-size:22px;color:#94a3b8;text-align:center">\u2192</div>'+bars("After oversampling",after,true)+'</div></div>';el.innerHTML=h;return;
-    }
-    if(step===5){
-      var h='<div class="wt-tbl-wrap"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">';
-      [1,2,3,4,5].forEach(function(i){h+='<div style="padding:14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;text-align:center"><div style="font-size:24px;margin-bottom:4px">\ud83d\ude80</div><div style="font:700 11px/1 sans-serif;color:#166534">Model '+i+'</div><div style="font:400 10px/1 sans-serif;color:#64748b;margin-top:4px">300 trees</div><div style="font:400 10px/1 sans-serif;color:#64748b">Subset '+i+'</div></div>';});
-      h+='</div><div class="wt-note" style="margin-top:14px"><strong>Gradient boosting:</strong> each tree corrects the mistakes of the previous one (unlike Random Forest where trees are independent)</div></div>';el.innerHTML=h;return;
-    }
-    if(step===6){
-      var models=[[.01,.02,.01,.82,.01,.02,.03,.01,.02,.01,.01,.01,.01,.00,.01],[.02,.01,.01,.78,.02,.03,.04,.01,.03,.01,.01,.01,.01,.01,.00],[.01,.01,.02,.85,.01,.01,.02,.01,.02,.01,.01,.01,.01,.01,.00],[.01,.02,.01,.80,.01,.02,.05,.01,.02,.01,.02,.01,.01,.00,.00],[.01,.01,.01,.86,.01,.01,.03,.01,.02,.01,.01,.01,.01,.00,.00]];
-      var labels=["no_anom","sys_1","proc_3","net_1","data_2"];var idx=[3,1,6,4,8];
-      var avg=idx.map(function(c){return models.reduce(function(s,m){return s+m[c]},0)/5;});
-      var win=0;avg.forEach(function(a,i){if(a>avg[win])win=i;});
-      var h='<div class="wt-tbl-wrap"><div style="font:400 12px/1 monospace;color:var(--text-tertiary);margin-bottom:8px">Probabilities for trace T302 (5 of 15 classes shown)</div><table class="wt-tbl"><thead><tr><th></th>';
-      labels.forEach(function(l){h+='<th>'+l+'</th>';});h+='<th>...</th></tr></thead><tbody>';
-      models.forEach(function(m,i){h+='<tr><td style="font:700 11px/1 sans-serif;color:#64748b">Model '+(i+1)+'</td>';idx.forEach(function(c){h+='<td style="font-family:monospace;font-size:12px">'+m[c].toFixed(2)+'</td>';});h+='<td style="color:#94a3b8;font-size:11px">...</td></tr>';});
-      h+='<tr style="border-top:2px solid #cbd5e1"><td style="font:700 11px/1 sans-serif;color:#0f172a">Average</td>';
-      avg.forEach(function(a,j){h+='<td style="font-family:monospace;font-size:12px;font-weight:'+(j===win?'800':'400')+';color:'+(j===win?'#22c55e':'inherit')+';'+(j===win?'background:rgba(34,197,94,.06)':'')+'">'+(j===win?'\u2705 ':'')+a.toFixed(3)+'</td>';});
-      h+='<td></td></tr></tbody></table><div style="text-align:center;font:400 13px/1 sans-serif;margin-top:10px">Winner: '+t2badge("no_anomaly")+' with '+(avg[win]*100).toFixed(1)+'% average probability</div></div>';el.innerHTML=h;return;
-    }
-    if(step===7){
-      var preds=[{id:"T301",t:"data_1"},{id:"T302",t:"no_anomaly"},{id:"T303",t:"proc_3"}];
-      var h='<div class="wt-tbl-wrap"><div style="font:400 12px/1 monospace;color:var(--text-tertiary);margin-bottom:8px">predictions_tipologia.dsv</div><table class="wt-tbl"><thead><tr><th>TRACE_ID</th><th style="background:rgba(34,197,94,.08)">ANOMALY_TYPE</th></tr></thead><tbody>';
-      preds.forEach(function(p){h+='<tr><td style="font-family:monospace">'+p.id+'</td><td>'+t2badge(p.t)+'</td></tr>';});
-      h+='</tbody></table></div>';el.innerHTML=h;return;
-    }
-    el.innerHTML='';
+  function go(t,s){
+    task=t;step=s;render();
+    // On a phone the button sits below the picture: bring the new step back into view
+    var box=list.closest('.modal-body');if(!box)return;
+    var gap=list.getBoundingClientRect().top-box.getBoundingClientRect().top;
+    if(gap<0)box.scrollBy({top:gap-20});
   }
+  function forward(){if(step<TASKS[task].length-1)go(task,step+1);else go(task===0?1:0,0);}
+  function back(){if(step>0)go(task,step-1);else if(task>0)go(0,TASKS[0].length-1);}
 
-  // ═══ TASK 1 table rendering ═══
-  function renderTable(){
-    var el=document.getElementById("wtTable");if(!el)return;
-    if(activeTask===1){renderT2(el);return;}
-    if(step===5)return renderForest(el);if(step===6)return renderEval(el);if(step===7)return renderSubmission(el);
-    var dimCols=(step>=1),showEnc=(step===2),showSplit=(step>=3&&step<=4),doScale=(step>=4);
-    var h='<div class="wt-tbl-wrap"><div style="font:400 12px/1 monospace;color:var(--text-tertiary);margin-bottom:8px">'+(step===0?'training_categoria.dsv (showing 12 of 119,860 rows, 6 of 12 features)':'')+'</div><table class="wt-tbl"><thead><tr>';
-    var allCols=["TRACE_ID","ANOMALY","ANOMALY_CAT"].concat(FLBL1);
-    allCols.forEach(function(col,ci){var isDim=ci<3&&dimCols,isTarget=(ci===2&&step>=2);var cls=isDim?(step>=1?" strike":""):"";var sub="";if(step>=1&&!isDim&&ci>2)sub='<div style="font-size:9px;color:var(--accent);font-weight:400">X</div>';if(isTarget)sub='<div style="font-size:9px;color:#22c55e;font-weight:400">y</div>';h+='<th class="'+cls+'">'+col+sub+'</th>';});
-    if(showEnc)h+='<th style="color:#16a34a">y (enc)</th>';h+='</tr></thead><tbody>';
-    DATA.forEach(function(row,i){var rowCls="";if(showSplit){rowCls=VAL_IDX.indexOf(i)>=0?"row-val":(TRAIN_IDX.indexOf(i)>=0?"row-train":"");}h+='<tr class="'+rowCls+'">';
-    h+='<td class="'+(dimCols&&step>=1?"dim":"")+'">'+row.id+'</td>';
-    h+='<td class="'+(dimCols&&step>=1?"dim":"")+'">'+([1,3,5,7,9,11].indexOf(i)>=0?"1":"0")+'</td>';
-    if(dimCols&&step>=1&&step<2){h+='<td class="dim">'+row.cat+'</td>';}else{h+='<td>'+catBadge(row.cat)+'</td>';}
-    FCOLS1.forEach(function(fc){var v=doScale?sc1(fc,row[fc]):row[fc];h+='<td style="font-family:monospace;font-size:11px">'+v+'</td>';});
-    if(showEnc)h+='<td style="font-family:monospace;font-weight:700;color:#16a34a">'+LMAP1[row.cat]+'</td>';h+='</tr>';});
-    h+='</tbody></table>';if(showSplit)h+='<div class="wt-legend"><span><i style="background:rgba(59,130,246,.15);border:1px solid #3b82f6"></i> Training (80%)</span><span><i style="background:rgba(251,146,60,.15);border:1px solid #fb923c"></i> Validation (20%)</span></div>';h+='</div>';el.innerHTML=h;
-  }
-
-  function renderForest(el){var trees=[{rule:'"If NUM_EVT \u2264 15 and AVG_DUR > 1500 \u2192 sys"'},{rule:'"If READ = 0 and WRITE = 0 \u2192 data"'},{rule:'"If RPC < 5 and NUM_DN = 1 \u2192 anomaly"'}];var h='<div class="wt-tbl-wrap"><div class="wt-forest-grid">';trees.forEach(function(t,i){h+='<div class="wt-tree"><div class="wt-tree-icon">\ud83c\udf32</div><div class="wt-tree-label">Tree '+(i+1)+'</div><div class="wt-tree-rule">'+t.rule+'</div></div>';});h+='</div><div style="text-align:center;font:400 13px/1 sans-serif;color:var(--text-tertiary);margin-bottom:14px">\u2026 \u00d7 300 trees \u2192 each one votes \u2192 the most-voted category wins</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">';Object.keys(CAT_COLORS).forEach(function(c){h+='<span style="color:'+CAT_COLORS[c]+';font-weight:700;font-size:11px;background:'+CAT_COLORS[c]+'12;border:1px solid '+CAT_COLORS[c]+'30;padding:3px 10px;border-radius:12px">'+c+'</span>';});h+='</div><div class="wt-note" style="margin-top:14px"><strong>class_weight="balanced"</strong> \u2192 rare categories (data, net, sys) are given more weight during training</div></div>';el.innerHTML=h;}
-
-  function renderEval(el){var rows=[{id:"T003",real:"no_anomaly",pred:"no_anomaly",ok:true},{id:"T010",real:"sys",pred:"sys",ok:true},{id:"T012",real:"proc",pred:"no_anomaly",ok:false}];var h='<div class="wt-tbl-wrap"><table class="wt-tbl"><thead><tr><th>TRACE_ID</th><th>True</th><th>Predicted</th><th style="text-align:center">Result</th></tr></thead><tbody>';rows.forEach(function(r){h+='<tr style="background:'+(r.ok?"rgba(34,197,94,.05)":"rgba(239,68,68,.05)")+'"><td>'+r.id+'</td><td>'+catBadge(r.real)+'</td><td>'+catBadge(r.pred)+'</td><td style="text-align:center;font-size:18px">'+(r.ok?"\u2705":"\u274c")+'</td></tr>';});h+='</tbody></table><div class="wt-gmean-box"><div class="wt-gmean-label">Weighted G-Mean (from per-class precision and recall)</div><div class="wt-gmean-val">0.816<span class="wt-gmean-sub">(2/3 correct)</span></div></div></div>';el.innerHTML=h;}
-
-  function renderSubmission(el){var preds=[{id:"T101",c:"net"},{id:"T102",c:"no_anomaly"},{id:"T103",c:"proc"}];var h='<div class="wt-tbl-wrap"><div style="font:400 12px/1 monospace;color:var(--text-tertiary);margin-bottom:8px">submission.dsv</div><table class="wt-tbl"><thead><tr><th>TRACE_ID</th><th style="background:rgba(34,197,94,.08)">ANOMALY_CATEGORY</th></tr></thead><tbody>';preds.forEach(function(p){h+='<tr><td style="font-family:monospace">'+p.id+'</td><td>'+catBadge(p.c)+'</td></tr>';});h+='</tbody></table></div>';el.innerHTML=h;}
-
-  // ═══ Main render ═══
-  function render(){var st=curSteps();renderSteps();renderCard();renderTable();highlightCode(step);var p=document.getElementById("wtPrev"),n=document.getElementById("wtNext");if(p)p.disabled=step===0;if(n){n.disabled=step===st.length-1;n.textContent=step===st.length-1?"Done":"Next \u2192";}}
-
-  var p=document.getElementById("wtPrev"),n=document.getElementById("wtNext");
-  if(p)p.addEventListener("click",function(){if(step>0){step--;render();}});
-  if(n)n.addEventListener("click",function(){var st=curSteps();if(step<st.length-1){step++;render();}});
-
-  function hookTabs(){var tabs=document.querySelector('#codeViewer .code-tabs');if(!tabs)return;tabs.addEventListener('click',function(e){var b=e.target.closest('.code-tab');if(!b)return;var idx=+b.dataset.i;activeTask=idx;step=0;var wrap=document.getElementById('wtWrap');if(wrap){wrap.classList.add('active');setTimeout(function(){render();},80);}},true);}
-
-  var origOpen=window.openModal;
-  window.openModal=function(id){origOpen(id);if(id==='itadatahack-modal'){setTimeout(function(){hookTabs();activeTask=0;step=0;var wrap=document.getElementById('wtWrap');if(wrap){wrap.classList.add('active');render();}},150);}};
+  list.innerHTML=rep(5,function(){return '<li><button type="button"></button></li>';});
+  Array.prototype.forEach.call(list.querySelectorAll('button'),function(b,k){b.addEventListener('click',function(){go(task,k);});});
+  Array.prototype.forEach.call(tasks,function(b,k){b.addEventListener('click',function(){go(k,0);});});
+  next.addEventListener('click',forward);prev.addEventListener('click',back);
+  document.getElementById('walkthrough').addEventListener('keydown',function(e){
+    if(e.target===code||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowRight'&&!(task===1&&step===4)){e.preventDefault();forward();}
+    if(e.key==='ArrowLeft'){e.preventDefault();back();}
+  });
+  render();
 })();
 </script>
 </body>
