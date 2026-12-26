@@ -242,10 +242,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .label{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .label::after{content:"";flex:1;height:1px;background:var(--line)}
 .note{font-size:15px;color:var(--ink-2);line-height:1.68;margin-bottom:16px;max-width:760px}
-.media-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .media-container{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--wash)}
-.pdf-frame{aspect-ratio:16/11}
-.pdf-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .video-frame{background:#000;border-color:#000}
 .video-frame video{width:100%;height:auto}
 .phone{max-width:250px;margin:0 auto;border-radius:22px}
@@ -285,6 +282,55 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pandas-table td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .pandas-table tr:last-child td{border-bottom:0}
 .pandas-table th:first-child,.pandas-table td:first-child{text-align:left;color:var(--accent);font-weight:600}
+
+/* slide decks and reports */
+.deck{outline:0}
+.deck-note{font-size:16px;line-height:1.6;color:var(--ink-2);margin-bottom:18px}
+.deck-stage{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:var(--wash)}
+.deck-stage:not(.deck-pages)>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;cursor:zoom-in}
+.deck-stage>img.in{animation:deckin .3s var(--ease)}
+@keyframes deckin{from{opacity:.25}to{opacity:1}}
+.deck-go{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:#0B1220;box-shadow:0 2px 10px rgba(8,13,26,.25);opacity:0;transition:opacity .2s}
+.deck-go.p{left:14px}.deck-go.n{right:14px}
+.deck-go svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.deck-stage:hover .deck-go,.deck-go:focus-visible,.deck.full .deck-go{opacity:1}
+.deck-go:disabled{visibility:hidden}
+.deck-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.deck-title{flex:1;min-width:180px;font-size:15px;line-height:1.4;color:var(--ink)}
+.deck-title b{font-weight:500;color:var(--muted);margin-right:10px;font-variant-numeric:tabular-nums}
+.deck-act{display:flex;flex-wrap:wrap;gap:8px}
+.deck-strip{display:flex;gap:8px;margin-top:16px;padding:3px 3px 8px;overflow-x:auto;scrollbar-width:thin}
+.deck-strip button{flex:none;width:104px;border-radius:6px;overflow:hidden;opacity:.6;box-shadow:0 0 0 1px var(--line-2);transition:opacity .2s,box-shadow .2s}
+.deck-strip button:hover{opacity:1}
+.deck-strip [aria-current]{opacity:1;box-shadow:0 0 0 2px var(--accent)}
+.deck-strip img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.deck-chap{display:flex;gap:20px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.deck-chap button{flex:none;padding:7px 0;border-bottom:2px solid transparent;font:500 14px/1.3 var(--sans);color:var(--muted);transition:color .2s,border-color .2s}
+.deck-chap button:hover{color:var(--ink)}
+.deck-chap [aria-current]{color:var(--ink);border-color:var(--accent)}
+.deck-stage:not(.deck-pages){max-width:max(480px,calc((100vh - 424px)*16/9));margin:0 auto}
+.deck-pages{height:clamp(380px,calc(100vh - 400px),900px);overflow:auto;padding:18px;overscroll-behavior:contain}
+.deck-pages img{display:block;width:100%;max-width:800px;height:auto;aspect-ratio:1240/1754;margin:0 auto 16px;background:#fff;box-shadow:0 1px 6px rgba(8,13,26,.14)}
+.deck-pages img:last-child{margin-bottom:0}
+.deck.full{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;padding:16px;background:#0B1220}
+.deck.full .deck-note,.deck.full .deck-strip{display:none}
+.deck.full .deck-stage{width:100%;max-width:none;flex:1;min-height:0;border:0;background:none;border-radius:0}
+.deck.full .deck-stage:not(.deck-pages){max-width:none}
+.deck.full .deck-stage:not(.deck-pages)>img{width:100%;height:100%;aspect-ratio:auto;cursor:default}
+.deck.full .deck-title{color:#fff}.deck.full .deck-title b{color:#A7B0C2}
+.deck.full .deck-chap button{color:#A7B0C2}.deck.full .deck-chap [aria-current]{color:#fff;border-color:#82AAFF}
+.deck.full .deck-pages{height:auto;padding:0}
+.deck.full .deck-pages img{max-width:1000px}
+.deck.full .deck-file{display:none}
+.block-gap{margin-top:40px}
+@media(hover:none){.deck-go{display:none}.deck.full .deck-go{display:none}}
+@media(max-width:640px){
+  .deck-strip button{width:84px}
+  .deck-title{flex:1 0 100%}
+  .deck-pages{padding:10px;height:calc(100vh - 430px);min-height:340px}
+  .deck.full{padding:10px}
+  .deck.full .deck-pages img{width:128%;max-width:none}
+}
 
 /* ITADATAhack case study */
 .cs{margin-bottom:52px}
@@ -355,12 +401,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cs-more:hover{text-decoration:underline}
 .cs-shot{display:block;width:100%;cursor:zoom-in}
 .cs-shot+.cs-shot{margin-top:10px}
-.cs-shot img,.cs-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line-2);border-radius:10px;background:#fff}
+.cs-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line-2);border-radius:10px;background:#fff}
 .cs-filebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-bottom:16px}
 .cs-act{display:flex;flex-wrap:wrap;gap:8px}
-.cs-frame{display:block;width:100%}
-.cs-deckbar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.cs-deckbar .btn:disabled{opacity:.4}
 .cs-script{padding:18px 0;max-height:560px}
 .cs-script span.l{display:block;min-width:max-content;padding:0 20px;border-left:3px solid transparent}
 .cs-script span.on{background:rgba(130,170,255,.15);border-color:#82AAFF}
@@ -441,9 +484,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .modal-head{padding:20px 18px 16px}
   .modal-title{font-size:27px}
   .modal-body{--pad:22px;padding:22px 18px 36px}
-  .media-grid{grid-template-columns:1fr;gap:32px}
-  .media-container.pdf-mobile{aspect-ratio:auto;height:244px}
-  .media-container.pdf-mobile iframe{width:1200px;height:900px;transform:scale(.28);transform-origin:top left}
   .viewer-pre{font-size:11.5px;padding:14px;max-height:180px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -604,7 +644,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div class="mini-grid">
           <a class="mini reveal" href="#cloud" data-modal="cloud-modal"><span class="card-icon"><svg class="ico"><use href="#i-cloud"/></svg></span><b>Cloud Technologies</b><span>Slides<svg class="ico"><use href="#i-arrow"/></svg></span></a>
           <a class="mini reveal d1" href="#stats" data-modal="stats-modal"><span class="card-icon"><svg class="ico"><use href="#i-sigma"/></svg></span><b>Fundamentals of Statistics</b><span>Slides + R code<svg class="ico"><use href="#i-arrow"/></svg></span></a>
-          <a class="mini reveal d2" href="#nrdb" data-modal="nrdb-modal"><span class="card-icon"><svg class="ico"><use href="#i-db"/></svg></span><b>Non-Relational Databases</b><span>Slides<svg class="ico"><use href="#i-arrow"/></svg></span></a>
+          <a class="mini reveal d2" href="#nrdb" data-modal="nrdb-modal"><span class="card-icon"><svg class="ico"><use href="#i-db"/></svg></span><b>Non-Relational Databases</b><span>Report<svg class="ico"><use href="#i-arrow"/></svg></span></a>
           <a class="mini reveal d3" href="#mobile" data-modal="mobile-modal"><span class="card-icon"><svg class="ico"><use href="#i-phone"/></svg></span><b>Mobile Technologies</b><span>App demo<svg class="ico"><use href="#i-arrow"/></svg></span></a>
         </div>
       </div>
@@ -753,10 +793,7 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
           <div class="cs-view" id="csFileTabs"><button type="button" aria-pressed="true">Slides</button><button type="button" aria-pressed="false">Task 1.py</button><button type="button" aria-pressed="false">Task 2.py</button></div>
           <div class="cs-act" id="csAct"></div>
         </div>
-        <div class="cs-deck" id="csDeck">
-          <button class="cs-frame" type="button" id="csFrame" aria-label="Next slide"><img alt="" width="1600" height="900" decoding="async"></button>
-          <div class="cs-deckbar"><button class="btn btn-sm" type="button" id="csPrev">Previous</button><span id="csPos" aria-live="polite"></span><button class="btn btn-sm" type="button" id="csNext">Next</button></div>
-        </div>
+        <div class="deck" id="csDeck" data-keys="focus" data-dir="assets/presentazioni/itadatahack-2025" data-ext="png" data-pdf="assets/presentazioni/itadatahack-2025.pdf" data-title="ITADATAhack 2025" data-names='["Cover", "Team members", "Task 1: the problem", "Task 1: same proportions in training and validation", "Task 1: variables on the same scale", "Task 1: Random Forest and G-Mean", "Task 2: the problem", "Task 2: feature engineering", "Task 2: filling the missing values", "Task 2: oversampling", "Task 2: bagging", "Task 2: LightGBM model", "Thank you"]'></div>
         <pre class="cs-script" id="csScript" tabindex="0" hidden></pre>
       </section>
     </div>
@@ -764,11 +801,10 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
 </div>
 
 <div class="modal-overlay" id="cloud-modal" role="dialog" aria-modal="true" aria-labelledby="t-cloud" aria-hidden="true" onclick="closeModal(event,'cloud-modal')">
-  <div class="modal modal-sm" onclick="event.stopPropagation()">
+  <div class="modal" onclick="event.stopPropagation()">
     <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-cloud">Cloud Technologies</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'cloud-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
     <div class="modal-body">
-      <div class="media-container pdf-frame"><iframe data-src="assets/presentazioni/Cloud.pdf#page=1&amp;view=FitPage" title="Cloud Technologies slides"></iframe></div>
-      <div class="row-actions"><a class="btn btn-sm" href="assets/presentazioni/Cloud.pdf" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-out"/></svg>Full screen</a><a class="btn btn-sm" href="assets/presentazioni/Cloud.pdf" download><svg class="ico"><use href="#i-down"/></svg>Download PDF</a></div>
+      <div class="deck" data-dir="assets/presentazioni/cloud" data-ext="png" data-pdf="assets/presentazioni/Cloud.pdf" data-title="Cloud Technologies" data-note="A study of 100,000 particle collisions recorded at CERN, to separate real physical signals from noise." data-names='["Cover", "The challenge", "The objective", "Dataset structure", "Key to the variables", "Questions", "Charge analysis", "Fake data analysis", "Heavy Z-boson mass", "Energy and momentum", "Back-to-back analysis", "Electron pair category", "Conclusions: charge", "Conclusions: energy", "Thank you"]'></div>
     </div>
   </div>
 </div>
@@ -777,29 +813,22 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
   <div class="modal" onclick="event.stopPropagation()">
     <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-stats">Fundamentals of Statistics</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'stats-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
     <div class="modal-body">
-      <div class="media-grid">
-        <div>
-          <span class="label">Presentation</span>
-          <div class="media-container pdf-frame"><iframe data-src="assets/presentazioni/Stats_Intro.pdf#page=1&amp;view=FitPage" title="Fundamentals of Statistics slides"></iframe></div>
-          <div class="row-actions"><a class="btn btn-sm" href="assets/presentazioni/Stats_Intro.pdf" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-out"/></svg>Full screen</a><a class="btn btn-sm" href="assets/presentazioni/Stats_Intro.pdf" download><svg class="ico"><use href="#i-down"/></svg>Download PDF</a></div>
-        </div>
-        <div id="statsCodeViewer" data-files='[{"label":"Part1.R","src":"assets/codici/Part1.R"},{"label":"Part2.R","src":"assets/codici/Part2.R"},{"label":"Part3.R","src":"assets/codici/Part3.R"},{"label":"Part4.R","src":"assets/codici/Part4.R"}]'>
+      <div class="deck" data-dir="assets/presentazioni/statistics" data-ext="jpg" data-pdf="assets/presentazioni/Stats_Intro.pdf" data-title="Fundamentals of Statistics" data-note="A statistical study of Spotify tracks: which audio features and genres go with popularity." data-names='["Cover", "Our team", "Goal of the project", "Dataset structure", "Business inquiries", "Distribution of track popularity", "Lorenz curve of popularity", "Correlation of audio features", "Energy and loudness by genre", "Energy and acousticness by genre", "Variance explained by the components", "Genre clustering", "Drivers of commercial success", "The reality of market noise", "Future considerations", "Thank you"]'></div>
+        <div class="block-gap" id="statsCodeViewer" data-files='[{"label":"Part1.R","src":"assets/codici/Part1.R"},{"label":"Part2.R","src":"assets/codici/Part2.R"},{"label":"Part3.R","src":"assets/codici/Part3.R"},{"label":"Part4.R","src":"assets/codici/Part4.R"}]'>
           <span class="label">R code</span>
           <nav class="code-tabs" aria-label="R code files"></nav>
           <div class="viewer-box" data-collapsed="true"><pre class="viewer-pre" id="statsCodeArea"># Loading file...</pre></div>
           <div class="code-actions-row"><button class="btn btn-sm" id="statsToggleBtn" type="button" hidden>Show all</button><button class="btn btn-sm" id="statsCopyBtn" type="button">Copy</button><a class="btn btn-sm btn-ink" id="statsDownloadBtn" href="#" download>Download</a></div>
         </div>
-      </div>
     </div>
   </div>
 </div>
 
 <div class="modal-overlay" id="nrdb-modal" role="dialog" aria-modal="true" aria-labelledby="t-nrdb" aria-hidden="true" onclick="closeModal(event,'nrdb-modal')">
-  <div class="modal modal-sm" onclick="event.stopPropagation()">
+  <div class="modal" onclick="event.stopPropagation()">
     <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-nrdb">Non-Relational Databases</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'nrdb-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
     <div class="modal-body">
-      <div class="media-container pdf-frame"><iframe data-src="assets/presentazioni/Netflix_NRDB.pdf#page=1&amp;view=FitPage" title="Non-Relational Databases slides"></iframe></div>
-      <div class="row-actions"><a class="btn btn-sm" href="assets/presentazioni/Netflix_NRDB.pdf" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-out"/></svg>Full screen</a><a class="btn btn-sm" href="assets/presentazioni/Netflix_NRDB.pdf" download><svg class="ico"><use href="#i-down"/></svg>Download PDF</a></div>
+      <div class="deck" data-dir="assets/presentazioni/nosql-report" data-ext="png" data-pdf="assets/presentazioni/Netflix_NRDB.pdf" data-title="Non-Relational Databases" data-note="A project report on moving the Netflix catalogue into MongoDB, a non-relational database, and exploring it with queries." data-pages="33" data-chapters='[[1, "Cover"], [2, "Contents"], [3, "Why non-relational"], [5, "The project"], [6, "Dataset"], [8, "Preparing the data"], [10, "CRUD operations"], [16, "Exploratory queries"], [32, "Conclusion"]]'></div>
     </div>
   </div>
 </div>
@@ -815,12 +844,6 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
 </div>
 
 <script>
-// ── Mobile PDF preview ──
-(function(){
-  function applyPdfMobile(){var m=window.innerWidth<=640;document.querySelectorAll('.media-container').forEach(function(el){if(el.querySelector('iframe'))el.classList.toggle('pdf-mobile',m);});}
-  applyPdfMobile();window.addEventListener('resize',applyPdfMobile);window._applyPdfMobile=applyPdfMobile;
-})();
-
 // ── Nav state and scroll progress ──
 (function(){
   var nav=document.getElementById('nav'),prog=document.getElementById('progress'),t=0;
@@ -844,19 +867,97 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
   document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s);});
 })();
 
+// ── Slide decks and reports ──
+// <div class="deck" data-dir data-ext data-pdf data-title data-names='[...]'>: one slide at a time.
+// With data-chapters='[[page,"name"],...]' and data-pages it is a report: pages scroll one under the other.
+(function(){
+  var ICON={p:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',n:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'};
+  var calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function rep(n,f){var s='';for(var i=1;i<=n;i++)s+=f(i);return s;}
+  document.querySelectorAll('.deck').forEach(function(d){
+    var o=d.dataset,chap=o.chapters?JSON.parse(o.chapters):null,names=o.names?JSON.parse(o.names):[],N=chap?+o.pages:names.length,at=0,busy=0,opener=null;
+    function url(i){return o.dir+'/'+i+'.'+o.ext;}
+    function alt(i){return o.title+(chap?', page '+i:', slide '+i+': '+names[i-1]);}
+    d.innerHTML=(o.note?'<p class="deck-note">'+o.note+'</p>':'')+
+      (chap?'<div class="deck-chap" role="group" aria-label="Chapters">'+chap.map(function(c){return '<button type="button" data-to="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>':'')+
+      (chap?'<div class="deck-stage deck-pages" tabindex="0" role="region" aria-label="'+o.title+'"></div>'
+           :'<div class="deck-stage"><img alt="" width="1600" height="900" decoding="async"><button class="deck-go p" type="button" aria-label="Previous slide">'+ICON.p+'</button><button class="deck-go n" type="button" aria-label="Next slide">'+ICON.n+'</button></div>')+
+      '<div class="deck-bar"><p class="deck-title" aria-live="polite"></p><div class="deck-act"><button class="btn btn-sm" type="button" data-full>Full screen</button><a class="btn btn-sm deck-file" href="'+o.pdf+'" target="_blank" rel="noopener noreferrer">Open PDF</a><a class="btn btn-sm deck-file" href="'+o.pdf+'" download>Download</a></div></div>'+
+      (chap?'':'<div class="deck-strip"></div>');
+    var stage=d.querySelector('.deck-stage'),title=d.querySelector('.deck-title'),strip=d.querySelector('.deck-strip'),img=chap?null:stage.querySelector('img'),full=d.querySelector('[data-full]'),row=d.querySelector('.deck-chap');
+    function centre(list,b){if(b)list.scrollTo({left:b.offsetLeft-list.offsetLeft-(list.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'});}
+    function label(i){
+      at=i;var name=chap?chap.filter(function(c){return c[0]<=i;}).map(function(c){return c[1];}).pop()||'Cover':names[i-1];
+      title.innerHTML='<b>'+i+' / '+N+'</b>'+name;
+    }
+    function mark(list,b){var was=list.querySelector('[aria-current]');if(was===b)return;if(was)was.removeAttribute('aria-current');if(b){b.setAttribute('aria-current','true');centre(list,b);}}
+    function go(i){
+      if(i<1||i>N)return;
+      if(chap){var p=stage.children[i-1];busy=Date.now();stage.scrollTo({top:p.offsetTop-12,behavior:'auto'});sync();return;}
+      if(i===at)return;
+      label(i);img.classList.remove('in');img.onload=function(){img.classList.add('in');};
+      img.src=url(i);img.alt=alt(i);
+      d.querySelector('.p').disabled=i===1;d.querySelector('.n').disabled=i===N;
+      mark(strip,strip.children[i-1]);
+      if(i<N)(new Image()).src=url(i+1);
+    }
+    function sync(){
+      var line=stage.scrollTop+stage.clientHeight/3,i=1;
+      for(var k=0;k<N;k++)if(stage.children[k].offsetTop<=line)i=k+1;
+      if(i!==at){label(i);mark(row,row.querySelectorAll('button')[chap.filter(function(c){return c[0]<=i;}).length-1]||null);}
+    }
+    function setFull(on){
+      if(d.classList.contains('full')===on)return;
+      var keep=at;d.classList.toggle('full',on);full.textContent=on?'Exit full screen':'Full screen';
+      if(chap){at=0;go(keep);stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;}
+      if(on)full.focus({preventScroll:true});
+    }
+    // Images load only when the window with the deck is opened
+    d.start=function(){
+      if(at)return;
+      if(chap){stage.innerHTML=rep(N,function(i){return '<img loading="lazy" decoding="async" width="1240" height="1754" src="'+url(i)+'" alt="'+alt(i)+'">';});stage.addEventListener('scroll',sync,{passive:true});sync();}
+      else{strip.innerHTML=rep(N,function(i){return '<button type="button" data-to="'+i+'" aria-label="Slide '+i+': '+names[i-1]+'"><img loading="lazy" decoding="async" width="240" height="135" alt="" src="'+o.dir+'/t'+i+'.jpg"></button>';});go(1);}
+    };
+    d.go=function(i){d.start();go(i);};
+    d.leave=function(){setFull(false);};
+    d.addEventListener('click',function(e){
+      var b=e.target.closest('button');
+      if(!b){if(e.target===img){if(d.classList.contains('full'))go(at+1);else setFull(true);}return;}
+      if(b===full)setFull(!d.classList.contains('full'));
+      else if(b.dataset.to)go(+b.dataset.to);
+      else if(b.classList.contains('p'))go(at-1);
+      else if(b.classList.contains('n'))go(at+1);
+    });
+    var x=null,y=0;
+    if(!chap){
+      stage.addEventListener('touchstart',function(e){x=e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY;},{passive:true});
+      stage.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)go(at+(dx<0?1:-1));},{passive:true});
+    }
+    document.addEventListener('keydown',function(e){
+      var m=d.closest('.modal-overlay'),on=d.classList.contains('full');
+      if(!m||!m.classList.contains('active')||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.key==='Escape'&&on){e.stopImmediatePropagation();setFull(false);return;}
+      var t=e.target.tagName;
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+      if(!on&&!d.contains(e.target)&&(o.keys==='focus'||t==='PRE'||t==='INPUT'))return;
+      e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1));
+    },true);
+  });
+})();
+
 // ── Modals ──
 var _lastFocus=null;
 function openModal(id){
   var m=document.getElementById(id);if(!m)return;
   _lastFocus=document.activeElement;
-  m.querySelectorAll('iframe[data-src]').forEach(function(f){if(!f.getAttribute('src'))f.setAttribute('src',f.dataset.src);});
+  m.querySelectorAll('.deck').forEach(function(d){d.start();});
   m.classList.add('active');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
   var cb=m.querySelector('.modal-close');if(cb)setTimeout(function(){cb.focus({preventScroll:true});},120);
-  if(window._applyPdfMobile)setTimeout(window._applyPdfMobile,50);
 }
 function closeModal(ev,id){
   if(ev)ev.stopPropagation();
   var m=document.getElementById(id);if(!m)return;
+  m.querySelectorAll('.deck').forEach(function(d){d.leave();});
   m.classList.remove('active');m.setAttribute('aria-hidden','true');document.body.style.overflow='';
   m.querySelectorAll('video').forEach(function(v){v.pause();});
   if(_lastFocus&&_lastFocus.focus)_lastFocus.focus({preventScroll:true});
@@ -901,7 +1002,7 @@ tB2.addEventListener('click',()=>{col2=!col2;render2();});
   function cols(h){return '<div class="cs-cols after" aria-hidden="true">'+h.map(function(v,i){return '<i style="--v:'+v/100+';--i:'+i+'"></i>';}).join('')+'</div>';}
   function flow(a,mid,c){var n=mid.length;return '<div class="cs-flow"><div class="cs-box">'+a+'</div>'+ARROW.replace('N',1)+'<div class="cs-stack">'+mid.map(function(m,i){return '<div class="cs-box" style="--i:'+(i+2)+'">'+m+'</div>';}).join('')+'</div>'+ARROW.replace('N',n+2)+'<div class="cs-box out" style="--i:'+(n+3)+'">'+c+'</div></div>';}
   function src(t){return '<p class="cs-src">'+t+'</p>';}
-  var DECK='assets/presentazioni/itadatahack-2025/',PDF='assets/presentazioni/itadatahack-2025.pdf';
+  var DECK='assets/presentazioni/itadatahack-2025/';
   var NAMES=['title','the team','the problem in Task 1','same proportions in training and validation','variables on the same scale','Random Forest and G-Mean','the problem in Task 2','feature engineering','filling the missing values','oversampling','bagging','the LightGBM model','thank you'];
 
   var TASKS=[[
@@ -1031,23 +1132,18 @@ tB2.addEventListener('click',()=>{col2=!col2;render2();});
     var b=e.target.closest('button');if(!b)return;
     if(b.closest('.cs-toggle')){playing++;balance(b.closest('.cs-step'),b===b.parentNode.lastElementChild);}
     else if(b.closest('.cs-view'))turn(b);
-    else if(b.dataset.slide){from=b.closest('.cs-step');file(0);slide(+b.dataset.slide);reach();}
+    else if(b.dataset.slide){from=b.closest('.cs-step');file(0);deck.go(+b.dataset.slide);reach();}
     else if(b.dataset.step){from=b.closest('.cs-step');file(task+1,TASKS[task][+b.dataset.step].code).then(reach);}
   });
   box.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(follow);}},{passive:true});
   // Full material: the whole deck and the two scripts
-  var fileTabs=document.getElementById('csFileTabs'),act=document.getElementById('csAct'),deck=document.getElementById('csDeck'),script=document.getElementById('csScript'),img=deck.querySelector('img'),before=document.getElementById('csPrev'),after=document.getElementById('csNext'),at=1,raw={},shown=0,from=null;
+  var fileTabs=document.getElementById('csFileTabs'),act=document.getElementById('csAct'),deck=document.getElementById('csDeck'),script=document.getElementById('csScript'),raw={},shown=0,from=null,opened=false;
   function reach(){var f=document.getElementById('csFiles');box.scrollTo({top:box.scrollTop+f.getBoundingClientRect().top-box.getBoundingClientRect().top-20,behavior:calm?'auto':'smooth'});}
-  function slide(n){
-    at=n;img.src=DECK+n+'.png';img.alt='Slide '+n+' of our presentation: '+NAMES[n-1];
-    document.getElementById('csPos').textContent=n+' / '+NAMES.length;
-    before.disabled=n===1;after.disabled=n===NAMES.length;
-  }
   function file(k,mark){
     shown=k;pick(fileTabs,fileTabs.children[k]);deck.hidden=k>0;script.hidden=k===0;
-    var url=k?'assets/codici/Task '+k+'.py':PDF;
+    var url='assets/codici/Task '+k+'.py';
     var back=from&&from.isConnected?'<button class="btn btn-sm" type="button" data-back>Back to step '+(Array.prototype.indexOf.call(out.children,from)+1)+'</button>':'';
-    act.innerHTML=back+(k?'<button class="btn btn-sm" type="button">Copy</button>':'<a class="btn btn-sm" href="'+PDF+'" target="_blank" rel="noopener noreferrer">Open PDF</a>')+'<a class="btn btn-sm" href="'+url+'" download>Download</a>';
+    act.innerHTML=back+(k?'<button class="btn btn-sm" type="button">Copy</button><a class="btn btn-sm" href="'+url+'" download>Download</a>':'');
     if(!k)return Promise.resolve();
     return (raw[k]?Promise.resolve(raw[k]):fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();})).then(function(t){
       raw[k]=t;if(shown!==k)return;
@@ -1057,15 +1153,11 @@ tB2.addEventListener('click',()=>{col2=!col2;render2();});
     }).catch(function(){script.textContent='The file could not be loaded. Use Download instead.';});
   }
   fileTabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)file(Array.prototype.indexOf.call(fileTabs.children,b));});
-  before.addEventListener('click',function(){slide(at-1);});
-  after.addEventListener('click',function(){slide(at+1);});
-  document.getElementById('csFrame').addEventListener('click',function(){slide(at%NAMES.length+1);});
-  deck.addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&at<NAMES.length)slide(at+1);if(e.key==='ArrowLeft'&&at>1)slide(at-1);});
   act.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.hasAttribute('data-back')){box.scrollTo({top:top(from)+1,behavior:calm?'auto':'smooth'});return;}if(b&&raw[shown])navigator.clipboard.writeText(raw[shown]).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1800);});});
 
   render();follow();file(0);
   // Start the animations when the window opens, not while it is hidden
-  new MutationObserver(function(){if(modal.classList.contains('active')&&!img.getAttribute('src')){slide(1);watch();follow();}}).observe(modal,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(function(){if(modal.classList.contains('active')&&!opened){opened=true;watch();follow();}}).observe(modal,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body>
