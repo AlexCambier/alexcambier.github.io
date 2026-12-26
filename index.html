@@ -127,27 +127,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .feature{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border-radius:var(--r-lg);overflow:hidden;background:var(--navy);color:#E8ECF5;box-shadow:var(--sh-2);isolation:isolate}
 .feature::before{content:"";position:absolute;width:560px;height:560px;left:-200px;bottom:-300px;background:radial-gradient(circle,rgba(92,124,250,.38),transparent 65%);z-index:-1}
 .feature::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000);z-index:-1}
-.feature-text{padding:42px 40px 40px}
+.feature-text{padding:44px 36px 44px 40px;display:flex;flex-direction:column;justify-content:center}
 .feature .kicker{color:#93A3C7}
-.feature h3{font:400 clamp(30px,3.1vw,40px)/1.08 var(--serif);letter-spacing:-.012em;margin:16px 0;color:#fff}
+.feature h3{font:400 clamp(40px,3.8vw,48px)/1 var(--serif);letter-spacing:-.018em;margin:20px 0 22px;color:#fff;text-wrap:balance}
+.feature h3 span{display:block;font-size:.52em;line-height:1.25;font-style:italic;letter-spacing:-.005em;color:#A9B8F5;margin-top:12px}
 .feature p{color:#B8C3DB;font-size:15.5px;line-height:1.68;max-width:470px}
-.feature-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.feature-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.feature-actions .btn{padding:0 16px;font-size:14.5px}
 .feature .btn{background:#fff;border-color:#fff;color:var(--navy)}
 .feature .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .feature .btn-ghost:hover{border-color:#fff;box-shadow:none}
-.fv{margin:40px 40px 40px 0;padding:22px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);display:flex;flex-direction:column;gap:16px;align-self:center}
-.fv-k{display:block;font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#7F8FB5;margin-bottom:9px}
-.fv-q{font:italic 400 20px/1.32 var(--serif);color:#fff}
+.fv{margin:36px 36px 36px 0;padding:24px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:18px;align-self:center}
+.fv-k{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#93A3C7}
+.fv-q .fv-k{margin-bottom:10px}
+.fv-q p{font:italic 400 21px/1.3 var(--serif);color:#fff;max-width:none;text-wrap:balance}
 .fv-tiers{list-style:none;display:grid;gap:8px}
-.fv-tiers li{display:flex;gap:13px;align-items:center;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.fv-tiers li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
 .fv-tiers b{display:block;font-weight:600;font-size:14px;color:#fff;line-height:1.35}
-.fv-tiers span{display:block;font-size:12.5px;color:#9AA8C7;line-height:1.4}
-.fv-dot{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid #7086D8}
-.fv-tiers .t1 .fv-dot{background:linear-gradient(90deg,#7086D8 50%,transparent 50%)}
-.fv-tiers .t2{background:rgba(92,124,250,.18);border-color:rgba(130,154,255,.5)}
-.fv-tiers .t2 .fv-dot{background:#93A6FF;border-color:#93A6FF;box-shadow:0 0 0 4px rgba(147,166,255,.22)}
-.fv-a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.16);font-weight:500;font-size:14.5px;color:#fff}
-.fv-a .fv-k{margin:0}
+.fv-tiers div span{display:block;font-size:12.5px;color:#A3B0CD;line-height:1.4}
+.fv-out{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:500;font-size:13px;color:#A3B0CD;white-space:nowrap}
+.fv-out .ico{width:15px;height:15px;stroke-width:2.2}
+.fv-tiers .won{background:rgba(92,124,250,.2);border-color:rgba(130,154,255,.55)}
+.fv-tiers .won div span{color:#C3CEEE}
+.fv-tiers .won .fv-out{color:#fff}
+.fv-tiers .won .fv-out .ico{color:#6EE7A0}
+.fv-score{padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.fv-score dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.fv-score dl div{display:flex;flex-direction:column-reverse;gap:5px}
+.fv-score dd{font:400 32px/1 var(--serif);color:#B8C3DB;margin:0}
+.fv-score dt{font-size:12.5px;line-height:1.35;color:#A3B0CD}
+.fv-score .won dd{color:#fff}
 .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 30px 26px;box-shadow:var(--sh-1);text-decoration:none;color:inherit;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .25s}
 .card:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--line-2)}
@@ -324,11 +333,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wt-pill{padding:3px 10px;border-radius:16px;font:600 11px/1 var(--sans);border:1px solid}
 
 /* responsive */
+@media (max-width:1180px){
+  .feature{grid-template-columns:1fr}
+  .feature-text{padding-bottom:32px}
+  .fv{margin:0 40px 40px;align-self:stretch}
+}
 @media (max-width:1040px){
   .sec-grid{grid-template-columns:1fr;gap:30px}
   .sec-head{position:static}
-  .feature{grid-template-columns:1fr}
-  .fv{margin:0 40px 40px}
   .mini-grid{grid-template-columns:repeat(2,1fr)}
   .contact-card{grid-template-columns:1fr}
   .contact-actions{justify-content:flex-start}
@@ -357,7 +369,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .role-title,.role-org{font-size:20px}
   .role-list li{font-size:15px}
   .feature-text{padding:30px 22px 26px}
-  .fv{margin:0 18px 22px;padding:18px}
+  .fv{margin:0 16px 16px;padding:18px 16px}
+  .fv-tiers li{padding:12px}
+  .feature-actions .btn{flex:1 1 auto}
   .mini-grid{gap:10px}
   .mini{padding:18px 16px 16px}
   .mini b{font-size:15px}
@@ -399,6 +413,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
@@ -488,21 +503,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <article class="feature reveal">
           <div class="feature-text">
             <span class="kicker">Master's thesis · Politecnico di Milano</span>
-            <h3>Keeping LLMs Current: From NLP to Agentic Search on Serie A</h3>
+            <h3>Keeping LLMs Current <span>From NLP to Agentic Search on Serie A</span></h3>
             <p>A language model stops learning at a fixed date. On its own, it cannot answer a question about today. The thesis compares seven ways to help it, from no search at all to a model that runs its own searches.</p>
             <div class="feature-actions">
-              <a class="btn" href="https://alexcambier.github.io/seriea-agentic-search/interactive/" target="_blank" rel="noopener noreferrer">Explore the seven systems<svg class="ico arr"><use href="#i-arrow"/></svg></a>
+              <a class="btn" href="https://alexcambier.github.io/seriea-agentic-search/interactive/" target="_blank" rel="noopener noreferrer">Compare systems<svg class="ico arr"><use href="#i-arrow"/></svg></a>
               <a class="btn btn-ghost" href="https://alexcambier.github.io/seriea-agentic-search/defence/" target="_blank" rel="noopener noreferrer">Defence slides<svg class="ico"><use href="#i-out"/></svg></a>
             </div>
           </div>
-          <div class="fv" aria-hidden="true">
-            <div class="fv-q"><span class="fv-k">The question · 25 May 2026</span>“Who coaches the team directly above Cremonese in the Serie A table right now?”</div>
+          <div class="fv">
+            <div class="fv-q"><span class="fv-k">One question · 25 May 2026</span><p>“Who coaches the team directly above Cremonese in the Serie A table right now?”</p></div>
             <ol class="fv-tiers">
-              <li class="t0"><span class="fv-dot"></span><div><b>Nobody searches</b><span>a closed-book LLM</span></div></li>
-              <li class="t1"><span class="fv-dot"></span><div><b>The engineer decides</b><span>fixed steps, the query is the question</span></div></li>
-              <li class="t2"><span class="fv-dot"></span><div><b>The model decides</b><span>picks tools, writes its own queries</span></div></li>
+              <li><div><b>Nobody searches</b><span>from memory</span></div><span class="fv-out"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>unknown</span></li>
+              <li><div><b>The engineer decides</b><span>fixed search steps</span></div><span class="fv-out"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>unknown</span></li>
+              <li class="won"><div><b>The model decides</b><span>its own searches</span></div><span class="fv-out"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Di Francesco</span></li>
             </ol>
-            <div class="fv-a"><span class="fv-k">Correct answer</span>Eusebio Di Francesco</div>
+            <div class="fv-score">
+              <span class="fv-k">Best accuracy · all 120 questions</span>
+              <dl>
+                <div><dt>No search</dt><dd>0%</dd></div>
+                <div><dt>Fixed steps</dt><dd>46.3%</dd></div>
+                <div class="won"><dt>Agents</dt><dd>86.3%</dd></div>
+              </dl>
+            </div>
           </div>
         </article>
 
