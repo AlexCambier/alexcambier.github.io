@@ -27,7 +27,7 @@ assets/
 ├── js/
 │   ├── main.js         navigation, animations and project windows
 │   ├── deck.js         viewer for slides and reports
-│   ├── code-viewer.js  viewer for the scripts
+│   ├── code-viewer.js  colours for the code shown on the page
 │   ├── itadatahack.js  ITADATAhack case study
 │   └── app-demo.js     demo of the Mobile Technologies app
 ├── profile/            portrait
