@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -356,11 +356,29 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
 </div>
 
 <div class="modal-overlay" id="mobile-modal" role="dialog" aria-modal="true" aria-labelledby="t-mobile" aria-hidden="true" onclick="closeModal(event,'mobile-modal')">
-  <div class="modal modal-sm" onclick="event.stopPropagation()">
+  <div class="modal modal-app" onclick="event.stopPropagation()">
     <header class="modal-head"><div><span class="kicker">Course project · Politecnico di Milano</span><h3 class="modal-title" id="t-mobile">Mobile Technologies</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'mobile-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
-    <div class="modal-body">
-      <span class="label">App demo</span>
-      <div class="media-container video-frame phone"><video controls controlsList="nodownload" oncontextmenu="return false;" preload="metadata" playsinline><source src="assets/projects/mobile-technologies/demo.mp4" type="video/mp4">Your browser does not support the video tag.</video></div>
+    <div class="modal-body app" id="appDemo">
+      <div class="app-stage">
+        <div class="app-phone">
+          <video muted playsinline preload="none" poster="assets/projects/mobile-technologies/poster.jpg" controlsList="nodownload" src="assets/projects/mobile-technologies/demo.mp4"></video>
+          <button class="app-tap" type="button" data-play aria-label="Play or pause the demo"><svg class="ico"><use href="#i-play"/></svg></button>
+        </div>
+        <button class="btn btn-sm app-exit" type="button" data-full>Exit full screen</button>
+      </div>
+      <div class="app-text">
+        <h4>Aura</h4>
+        <p class="app-lede">An iPhone app for well-being. It brings mood, sleep, activity and the weather together, and gives each day a score.</p>
+        <ol class="app-list">
+          <li><button type="button" data-at="15"><b>Daily score</b><span>One number for the day. Logging a low mood takes it from 51 to 34.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-at="25"><b>Mood calendar</b><span>Every check-in by date, next to that day’s sleep, steps and weather.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-at="36"><b>Trends</b><span>Mood, sleep, steps and heart rate by week, month or year, in the paid plan.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-at="60"><b>Map</b><span>Temperature, rain and UV index around you.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-at="73"><b>Aura AI</b><span>An assistant that answers questions about your own data.</span><i aria-hidden="true"></i></button></li>
+        </ol>
+        <div class="app-act"><button class="btn btn-sm" type="button" data-play>Play</button><button class="btn btn-sm" type="button" data-full>Full screen</button></div>
+        <p class="app-foot">Recorded in the iOS Simulator with a demo account.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -369,5 +387,6 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
 <script src="assets/js/deck.js"></script>
 <script src="assets/js/code-viewer.js"></script>
 <script src="assets/js/itadatahack.js"></script>
+<script src="assets/js/app-demo.js"></script>
 </body>
 </html>

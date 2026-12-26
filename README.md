@@ -16,7 +16,7 @@ The personal site of Alexandre Benjamin Cambier: AI and data science projects, e
 | **Cloud Technologies** | A study of 100,000 particle collisions recorded at CERN | [slides](assets/projects/cloud-technologies/slides.pdf) |
 | **Fundamentals of Statistics** | Which audio features and genres go with popularity on Spotify | [slides](assets/projects/fundamentals-of-statistics/slides.pdf) · [R code](assets/projects/fundamentals-of-statistics/code) |
 | **Non-Relational Databases** | Moving the Netflix catalogue into MongoDB and exploring it with queries | [report](assets/projects/non-relational-databases/report.pdf) |
-| **Mobile Technologies** | Demo of a mobile app | [video](assets/projects/mobile-technologies/demo.mp4) |
+| **Mobile Technologies** | Aura, an iPhone app that brings mood, sleep, activity and weather into a daily score | [video](assets/projects/mobile-technologies/demo.mp4) |
 
 ## Structure
 
@@ -28,7 +28,8 @@ assets/
 │   ├── main.js         navigation, animations and project windows
 │   ├── deck.js         viewer for slides and reports
 │   ├── code-viewer.js  viewer for the scripts
-│   └── itadatahack.js  ITADATAhack case study
+│   ├── itadatahack.js  ITADATAhack case study
+│   └── app-demo.js     demo of the Mobile Technologies app
 ├── profile/            portrait
 └── projects/           one folder per project
 ```
