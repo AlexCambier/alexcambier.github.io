@@ -286,76 +286,64 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pandas-table tr:last-child td{border-bottom:0}
 .pandas-table th:first-child,.pandas-table td:first-child{text-align:left;color:var(--accent);font-weight:600}
 
-/* ITADATAhack walkthrough */
-.wk{margin-bottom:48px}
-.wk-lead{font-size:16.5px;line-height:1.65;color:var(--ink-2);margin-bottom:20px}
-.wk-tasks{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--wash);margin-bottom:20px}
-.wk-tasks button{padding:11px 18px;border-radius:999px;font:500 14px/1.2 var(--sans);color:var(--ink-2);transition:background .2s,color .2s}
-.wk-tasks button:hover{color:var(--ink)}
-.wk-tasks button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--sh-1)}
-.wk-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;margin:0 0 20px;padding:0}
-.wk-steps button{display:block;width:100%;padding:12px 0 4px;border-top:3px solid var(--line);text-align:left;font:500 13.5px/1.3 var(--sans);color:var(--muted);transition:border-color .25s,color .2s}
-.wk-steps button:hover{color:var(--ink)}
-.wk-steps .done{border-color:var(--accent)}
-.wk-steps [aria-current]{color:var(--ink)}
-.wk-stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center;min-height:344px}
-.wk-in{animation:wkin .4s var(--ease)}
-@keyframes wkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.wk-count{font-size:14px;color:var(--muted);margin-bottom:10px}
-.wk-title{font:400 33px/1.12 var(--serif);letter-spacing:-.01em;margin-bottom:14px}
-.wk-text{font-size:16px;line-height:1.68;color:var(--ink-2)}
-.wk-text+.wk-text{margin-top:12px}
-.wk-fig{margin:0;padding:24px 28px;border-radius:var(--r);background:var(--wash);min-height:300px;display:flex;flex-direction:column;justify-content:center;font-size:14px;color:var(--ink-2)}
-.wk-fig figcaption{margin-top:20px;font-size:13px;line-height:1.5;color:var(--muted)}
-.wk-kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2)}
-.wk-kv b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.wk-ans{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:13px 16px;border-radius:12px;background:var(--accent);color:#fff;font-weight:500}
-.wk-dots{display:grid;gap:5px}
-.wk-dots i{aspect-ratio:1;border-radius:50%;background:var(--accent)}
-.wk-dots .b{background:#93A5EE}.wk-dots .c{background:#C3C9D6}
-.wk-dots .o{background:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
-.wk-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px}
-.wk-key span{display:inline-flex;align-items:center;gap:8px}
-.wk-key i{width:11px;height:11px;border-radius:50%;background:var(--accent)}
-.wk-key .b{background:#93A5EE}.wk-key .c{background:#C3C9D6}.wk-key .o{background:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
-.wk-bar{display:grid;grid-template-columns:118px 1fr 42px;gap:12px;align-items:center;padding:4px 0}
-.wk-bar u{display:block;height:12px;border-radius:6px;background:var(--line-2);overflow:hidden}
-.wk-bar u i{display:block;height:100%;border-radius:6px;background:var(--accent)}
-.wk-bar b{font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.wk-bar.avg{margin-top:8px;padding-top:15px;border-top:1px solid var(--line-2);color:var(--ink);font-weight:600}
-.wk-bar.two{grid-template-columns:118px 1fr}
-.wk-sub{font-weight:600;color:var(--ink);margin-bottom:6px}
-.wk-sub:not(:first-child){margin-top:20px}
-.wk-chips{display:flex;flex-wrap:wrap;gap:8px}
-.wk-chips span{padding:8px 12px;border-radius:999px;background:var(--card);font-size:13.5px;line-height:1.2;color:var(--ink-2)}
-.wk-chips .on{background:var(--accent);color:#fff}
-.wk-sum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:start;text-align:center;font-size:13.5px;line-height:1.35}
-.wk-sum b{display:block;font:400 46px/1 var(--serif);color:var(--ink);margin-bottom:8px}
-.wk-sum em{font:400 30px/46px var(--serif);color:var(--muted)}
-.wk-sum .r b{color:var(--accent)}
-.wk-groups{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center;font-size:13px}
-.wk-groups>div{padding:12px 10px;border-radius:12px;background:var(--card)}
-.wk-groups .wk-dots{margin-bottom:10px;gap:4px}
-.wk-cols{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;align-items:end;height:74px;border-bottom:1px solid var(--line-2)}
-.wk-cols i{border-radius:3px 3px 0 0;background:#93A5EE;min-height:2px}
-.wk-cols i:first-child{background:var(--accent)}
-.wk-code{margin-top:26px;border-top:1px solid var(--line)}
-.wk-code summary{padding:16px 0;cursor:pointer;font-size:14.5px;font-weight:500;color:var(--accent-2);width:max-content}
-.wk-code pre{margin:0;padding:18px 20px;border-radius:12px;background:var(--code-bg);color:var(--code-ink);font:12.5px/1.7 var(--mono);overflow-x:auto}
-.wk-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
-.wk-nav .btn:disabled{visibility:hidden}
+/* ITADATAhack case study */
+.cs{margin-bottom:52px}
+.cs-lead{font-size:16.5px;line-height:1.65;color:var(--ink-2);margin-bottom:24px}
+.cs table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.cs th,.cs td{padding:11px 16px 11px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cs th:last-child,.cs td:last-child{padding-right:0}
+.cs thead th{font-weight:600;color:var(--ink);border-color:var(--line-2)}
+.cs tbody th{font-weight:400;color:var(--muted)}
+.cs-over{margin-bottom:36px}
+.cs-over th,.cs-over td{width:38%}
+.cs-over tr>:first-child{width:24%}
+.cs-tasks{display:flex;gap:28px;border-bottom:1px solid var(--line-2)}
+.cs-tasks button{padding:12px 0;margin-bottom:-1px;border-bottom:2px solid transparent;font:500 15.5px/1.3 var(--sans);color:var(--muted);transition:color .2s,border-color .2s}
+.cs-tasks button:hover{color:var(--ink)}
+.cs-tasks button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
+.cs-step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;padding:36px 0 20px;border-bottom:1px solid var(--line)}
+.cs-step h4{font:400 28px/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:14px}
+.cs-step p{font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.cs-step h5{font:600 14px/1.4 var(--sans);color:var(--ink);margin:16px 0 3px}
+.cs-fig{margin:0;font-size:14px;color:var(--ink-2)}
+.cs-fig figcaption{font:600 14.5px/1.45 var(--sans);color:var(--ink);margin-bottom:14px}
+.cs-fig .cs-src{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted)}
+.cs-fig td b{font-weight:500;color:var(--ink)}
+.cs-num{text-align:right!important;font-variant-numeric:tabular-nums}
+.cs-bar{display:grid;grid-template-columns:var(--w,112px) 1fr 50px;gap:14px;align-items:center;padding:6px 0}
+.cs-bar u{display:block;height:16px}
+.cs-bar u i{display:block;height:100%;border-radius:0 3px 3px 0;background:#A9B6EC}
+.cs-bar.hi u i{background:var(--accent)}
+.cs-bar b{font-weight:500;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.cs-bar.nov{grid-template-columns:var(--w,112px) 1fr}
+.cs-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:13px;color:var(--muted)}
+.cs-key span{display:inline-flex;align-items:center;gap:8px}
+.cs-key i{width:12px;height:12px;border-radius:2px;background:#A9B6EC}.cs-key .hi{background:var(--accent)}
+.cs-flow{display:grid;grid-template-columns:1fr 20px 1.45fr 20px 1fr;gap:8px;align-items:center;text-align:center;line-height:1.35}
+.cs-flow b{display:block;font-weight:600;color:var(--ink)}
+.cs-box{padding:14px 8px;border:1px solid var(--line-2);border-radius:10px;background:var(--card)}
+.cs-box.out{background:var(--accent);border-color:var(--accent);color:#fff}.cs-box.out b{color:#fff}
+.cs-stack{display:grid;gap:6px}
+.cs-stack .cs-box{padding:8px}
+.cs-flow svg{width:20px;height:12px;stroke:var(--muted);fill:none;stroke-width:1.5}
+.cs-cols{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;align-items:end;height:88px;border-bottom:1px solid var(--line-2)}
+.cs-cols i{background:#A9B6EC;border-radius:2px 2px 0 0;min-height:1px}
+.cs-cols i:first-child{background:var(--accent)}
+.cs-fig .cs-sub{margin:0 0 8px;font-size:14px;line-height:1.4}
+.cs-fig .cs-cols+.cs-sub{margin-top:20px}
+.cs-code{grid-column:1/-1;min-width:0}
+.cs-code summary{width:max-content;padding:8px 0;cursor:pointer;font-size:14px;font-weight:500;color:var(--accent-2)}
+.cs-code pre{margin:8px 0 12px;padding:18px 20px;border-radius:12px;background:var(--code-bg);color:var(--code-ink);font:12.5px/1.7 var(--mono);overflow-x:auto}
+.cs-end{display:flex;justify-content:flex-end;margin-top:22px}
 @media(max-width:760px){
-  .wk{margin-bottom:40px}
-  .wk-tasks{display:flex}
-  .wk-tasks button{flex:1;padding:12px 4px;font-size:13px;letter-spacing:-.01em}
-  .wk-steps{gap:5px;margin-bottom:12px}
-  .wk-steps button{padding:14px 0;font-size:0}
-  .wk-stage{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0}
-  .wk-title{font-size:29px}
-  .wk-fig{padding:20px 18px;min-height:0}
-  .wk-bar{grid-template-columns:104px 1fr 38px;gap:10px}.wk-bar.two{grid-template-columns:104px 1fr}
-  .wk-groups{gap:6px;font-size:12px}.wk-groups>div{padding:8px 6px}.wk-groups .wk-dots{gap:2px}
-  .wk-sum{gap:6px;font-size:12.5px}.wk-sum b{font-size:38px}.wk-sum em{line-height:38px;font-size:24px}
+  .cs table{font-size:13.5px}
+  .cs th,.cs td{padding-right:10px}
+  .cs-tasks{gap:0}.cs-tasks button{flex:1;font-size:14px}
+  .cs-step{grid-template-columns:minmax(0,1fr);padding:28px 0 14px}
+  .cs-step h4{font-size:26px}
+  .cs-bar{gap:10px;grid-template-columns:var(--wm,86px) 1fr 46px}.cs-bar.nov{grid-template-columns:var(--wm,86px) 1fr}
+  .cs-flow{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+  .cs-flow svg{justify-self:center;transform:rotate(90deg);margin:4px 0}
 }
 
 /* responsive */
@@ -696,14 +684,22 @@ plt.show()</code></pre></div><div class="notebook-output"><span class="output-la
   <div class="modal" onclick="event.stopPropagation()">
     <header class="modal-head"><div><span class="kicker">Machine learning classification on HDFS logs</span><h3 class="modal-title" id="t-itadatahack">ITADATAhack 2025</h3></div><button class="modal-close" type="button" aria-label="Close" onclick="closeModal(event,'itadatahack-modal')"><svg class="ico"><use href="#i-x"/></svg></button></header>
     <div class="modal-body">
-      <section class="wk" id="walkthrough" aria-label="Step-by-step walkthrough">
-        <span class="label">How it works, step by step</span>
-        <p class="wk-lead">Hadoop stores very large files by spreading them over many computers. Every operation leaves a record behind. We taught a program to read those records and say when something went wrong, and what.</p>
-        <div class="wk-tasks" id="wkTasks" role="group" aria-label="Choose a task"><button type="button" aria-pressed="true">Task 1: kind of problem</button><button type="button" aria-pressed="false">Task 2: exact fault</button></div>
-        <ol class="wk-steps" id="wkSteps"></ol>
-        <div id="wkStage" aria-live="polite"></div>
-        <div class="wk-nav"><button class="btn" id="wkPrev" type="button">Back</button><button class="btn btn-ink" id="wkNext" type="button">Next</button></div>
-        <details class="wk-code" id="wkCode"><summary>See the Python for this step</summary><pre tabindex="0"></pre></details>
+      <section class="cs" id="caseStudy" aria-label="Step-by-step walkthrough">
+        <span class="label">Step-by-step walkthrough</span>
+        <p class="cs-lead">HDFS, the storage system of Hadoop, spreads large files over many machines. Each operation leaves a trace: a row of numbers describing its duration, its reads and writes, and the machines involved. From those numbers alone, the challenge was to tell whether something had gone wrong, and what. Our team of three finished 6th out of 15.</p>
+        <table class="cs-over">
+          <thead><tr><td></td><th scope="col">Task 1</th><th scope="col">Task 2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Question</th><td>What kind of problem is it?</td><td>Which exact fault is it?</td></tr>
+            <tr><th scope="row">Answers</th><td>5 categories</td><td>15 types</td></tr>
+            <tr><th scope="row">Training data</th><td>119,860 traces</td><td>140,824 traces</td></tr>
+            <tr><th scope="row">Test data</th><td>29,999 traces</td><td>30,001 traces</td></tr>
+            <tr><th scope="row">Model</th><td>Random Forest</td><td>Five LightGBM models, averaged</td></tr>
+          </tbody>
+        </table>
+        <div class="cs-tasks" id="csTasks" role="group" aria-label="Choose a task"><button type="button" aria-pressed="true">Task 1: kind of problem</button><button type="button" aria-pressed="false">Task 2: exact fault</button></div>
+        <div id="csSteps"></div>
+        <div class="cs-end"><button class="btn" id="csOther" type="button">Continue to Task 2</button></div>
       </section>
       <div class="media-grid">
         <div id="codeViewer" data-files='[{"label":"Task 1.py","src":"assets/codici/Task 1.py"},{"label":"Task 2.py","src":"assets/codici/Task 2.py"}]'>
@@ -863,96 +859,88 @@ cB.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ra
 tB2.addEventListener('click',()=>{col2=!col2;render2();});
 })();
 
-// ── ITADATAhack walkthrough ──
+// ── ITADATAhack case study ──
 (function(){
-  var stage=document.getElementById('wkStage');if(!stage)return;
-  var tasks=document.getElementById('wkTasks').children,list=document.getElementById('wkSteps'),code=document.querySelector('#wkCode pre'),prev=document.getElementById('wkPrev'),next=document.getElementById('wkNext');
-  var task=0,step=0;
+  var out=document.getElementById('csSteps');if(!out)return;
+  var tabs=document.getElementById('csTasks').children,other=document.getElementById('csOther'),task=0;
+  var ARROW='<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg>';
+  function bar(name,v,label,hi){return '<div class="cs-bar'+(hi?' hi':'')+(label?'':' nov')+'"><span>'+name+'</span><u><i style="width:'+v+'%"></i></u>'+(label?'<b>'+label+'</b>':'')+'</div>';}
+  function table(head,rows,num){return '<table>'+(head?'<thead><tr>'+head.map(function(h,i){return '<th scope="col"'+(i===num?' class="cs-num"':'')+'>'+h+'</th>';}).join('')+'</tr></thead>':'')+'<tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===num?' class="cs-num"':'')+'>'+(i===0?'<b>'+c+'</b>':c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';}
+  function cols(h){return '<div class="cs-cols" aria-hidden="true">'+h.map(function(v){return '<i style="height:'+v+'%"></i>';}).join('')+'</div>';}
+  function flow(a,mid,c){return '<div class="cs-flow"><div class="cs-box">'+a+'</div>'+ARROW+'<div class="cs-stack">'+mid.map(function(m){return '<div class="cs-box">'+m+'</div>';}).join('')+'</div>'+ARROW+'<div class="cs-box out">'+c+'</div></div>';}
+  function src(t){return '<p class="cs-src">'+t+'</p>';}
 
-  // Small drawing helpers
-  function rep(n,f){var s='';for(var i=0;i<n;i++)s+=f(i);return s;}
-  function dots(cols,n,cls){return '<div class="wk-dots" style="grid-template-columns:repeat('+cols+',1fr)" aria-hidden="true">'+rep(n,function(i){var c=cls(i);return c?'<i class="'+c+'"></i>':'<i></i>';})+'</div>';}
-  function bar(name,v,label,cls){return '<div class="wk-bar '+(cls||'')+'"><span>'+name+'</span><u><i style="width:'+v+'%"></i></u>'+(label?'<b>'+label+'</b>':'')+'</div>';}
-  function kv(k,v){return '<div class="wk-kv"><span>'+k+'</span><b>'+v+'</b></div>';}
-  function cols(h){return '<div class="wk-cols" aria-hidden="true">'+h.map(function(v){return '<i style="height:'+v+'%"></i>';}).join('')+'</div>';}
-  function cap(t){return '<figcaption>'+t+'</figcaption>';}
-
-  var TASKS=[
-  [
-    {tab:'The records',title:'Start from solved examples',
-     text:['Each record describes one operation with 12 numbers, such as how long it took and how much it read.','We had 119,860 records with the right answer attached: normal, or one of four kinds of problem (network, data, process, system).'],
-     fig:kv('Events','10')+kv('Reads','2')+kv('Writes','1')+kv('Computers involved','1')+'<div class="wk-ans"><span>Right answer</span><span>System problem</span></div>'+cap('An invented record, showing 4 of the 12 numbers.'),
+  var TASKS=[[
+    {title:'Understand the data',whatTitle:'The data',
+     what:'Each trace has 12 features, such as number of events, duration, reads, writes and machines involved. The target is its category: no anomaly, or a network, data, process or system problem.',
+     whyTitle:'The difficulty',
+     why:'Seven traces in ten are normal. A model that always answered “no anomaly” would be right 71% of the time and still be useless. This imbalance guided our choices.',
+     cap:'Share of traces by category',
+     fig:bar('No anomaly',71,'71.0%',1)+bar('Network',14.7,'14.7%')+bar('Data',10,'10.0%')+bar('Process',2.9,'2.9%')+bar('System',1.3,'1.3%'),
      code:'train = pd.read_csv("training_categoria.dsv", sep=";")\n\nX = train.drop(["TRACE_ID", "ANOMALY", "ANOMALY_CATEGORY"], axis=1)\ny = train["ANOMALY_CATEGORY"]'},
-    {tab:'The hidden part',title:'Hide one record in five',
-     text:['The program learns from 80% of the records. We keep the other 20% out of its sight, to test it later on cases it has never met.','Both parts contain the same mix of normal records and problems, so the test is fair.'],
-     fig:dots(20,100,function(i){return i%20>15?'o':'';})+'<div class="wk-key"><span><i></i>95,888 to learn from</span><span><i class="o"></i>23,972 kept for the test</span></div>',
-     code:'X_train, X_val, y_train, y_val = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)'},
-    {tab:'Same scale',title:'Put the numbers on one scale',
-     text:['Durations run into the hundreds of billions, while other values stay small. Side by side, they are hard to compare.','So we rescale each one around its own average. What matters now is whether a value is high or low for its type.'],
-     fig:'<div class="wk-sub">Before</div>'+bar('Longest time',100,'','two')+bar('Average time',5,'','two')+bar('Events',0,'','two')+'<div class="wk-sub">After</div>'+bar('Longest time',70,'','two')+bar('Average time',70,'','two')+bar('Events',70,'','two')+cap('How much each value varies. A sketch of the idea.'),
-     code:'scaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nX_test = scaler.transform(test.drop("TRACE_ID", axis=1))'},
-    {tab:'The vote',title:'Ask 300 decision trees',
-     text:['A decision tree is a chain of yes-or-no questions, like “did it take longer than usual?”. We grow 300, each learning from a different sample of the records.','Every tree gives its opinion, and the answer with the most support wins.'],
-     fig:dots(25,300,function(i){return i<214?'':i<266?'b':'c';})+'<div class="wk-key"><span><i></i>Network: 214</span><span><i class="b"></i>Data: 52</span><span><i class="c"></i>Normal: 34</span></div>'+cap('One dot is one tree. An invented vote, where “network” wins.'),
+    {title:'Split and scale',
+     what:'We trained on 80% of the labelled traces and kept 20% aside for validation, with the same share of each category in both. We then standardised every feature, so all of them have mean 0 and standard deviation 1.',
+     why:'Validation traces play no part in training, so the score shows how the model does on new cases. Features range from single units to hundreds of billions; scaling makes them comparable.',
+     cap:'How the traces were used',
+     fig:table(['Set','Used to','Traces'],[['Training','Fit the model','95,888'],['Validation','Measure its quality','23,972'],['Test','Submit the final predictions','29,999']],2),
+     code:'X_train, X_val, y_train, y_val = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nX_test = scaler.transform(test.drop("TRACE_ID", axis=1))'},
+    {title:'Train a Random Forest',
+     what:'A decision tree classifies a trace through a chain of simple tests, such as “is the duration above this value?”. A Random Forest grows many different trees, here 300, and combines their answers.',
+     why:'One tree tends to memorise its training data. Many varied trees make different mistakes, which partly cancel out. We also gave rare categories a higher weight, so errors on them cost more.',
+     cap:'From one trace to one category',
+     fig:flow('<b>One trace</b>12 features',['Tree 1','Tree 2','…','Tree 300'],'<b>Category</b>best supported by the trees'),
      code:'clf = RandomForestClassifier(\n    n_estimators=300,\n    class_weight="balanced",\n    random_state=42\n)\nclf.fit(X_train, y_train)'},
-    {tab:'The result',title:'Check it on the hidden records',
-     text:['The score rewards finding every problem of a kind and not raising false alarms. 1 is perfect.','Normal records are almost always recognised. System problems are the hardest: they are only about 1 record in 100, so there was little to learn from.'],
-     fig:bar('Normal',100,'1.00')+bar('Network',89,'0.89')+bar('Data',82,'0.82')+bar('Process',50,'0.50')+bar('System',17,'0.17')+cap('Our real scores on the 23,972 hidden records.'),
+    {title:'Read the results',
+     what:'We scored each category on the validation set with the G-Mean. It runs from 0 to 1 and falls when the model misses traces of that category.',
+     whyTitle:'What it shows',
+     why:'The model is dependable on normal traces, network and data problems. It struggles with process and system problems, which had the fewest examples: 699 and 313 of the 23,972 validation traces.',
+     cap:'G-Mean by category, validation set',
+     fig:bar('No anomaly',100,'1.00',1)+bar('Network',89,'0.89',1)+bar('Data',82,'0.82',1)+bar('Process',50,'0.50')+bar('System',17,'0.17'),
      code:'y_pred = clf.predict(X_val)\n\ngmean = geometric_mean_score(y_val, y_pred, average=\'weighted\')\nprint("G-Mean Weighted:", gmean)'}
-  ],
-  [
-    {tab:'The question',title:'Now name the exact fault',
-     text:['Knowing the kind of problem is not enough to fix it. The second task asks which fault it is, for example a slow system or a damaged file index.','There are 15 possible answers and 140,824 solved examples, each described by 15 numbers.'],
-     fig:'<div class="wk-chips"><span class="on">No anomaly</span>'+['slowHDFS','killDN','corruptMeta','disconnectDN','cutMeta','corruptBlk','cutBlk','lossBlk','lossMeta','slowDN','suspendDN','deadDN','panicDN','readOnlyDN'].map(function(n){return '<span>'+n+'</span>';}).join('')+'</div>'+cap('The 15 answers, named as in the data. DN is a computer that stores files, Blk a piece of a file, Meta the index of the files.'),
+  ],[
+    {title:'Define the target',whatTitle:'The target',
+     what:'Task 2 goes one level deeper. The four kinds of problem from Task 1 break down into 14 specific faults. With “no anomaly”, that makes 15 possible answers.',
+     whyTitle:'Why it matters',
+     why:'The category says where to look; the exact fault says what to repair. It is also harder: there are more answers, and some have very few examples.',
+     cap:'The 14 faults, by category',
+     fig:table(['Category','Faults','What happens'],[['Process','killDN, suspendDN','The storage process is stopped or paused'],['Network','slowHDFS, slowDN, disconnectDN','The connection slows down or drops'],['Data','corruptBlk, corruptMeta, lossBlk, lossMeta, cutBlk, cutMeta','File blocks or their metadata are altered, deleted or cut'],['System','panicDN, deadDN, readOnlyDN','The machine crashes or becomes read-only']])+src('DN stands for datanode, a machine that stores the files.'),
      code:'train = pd.read_csv("training_tipologia.dsv", sep=";")\n\nX = train[feature_cols].copy()\ny = train["ANOMALY_TYPE"].copy()'},
-    {tab:'Better clues',title:'Turn numbers into clues',
-     text:['Twelve reads is a lot for one computer and little for ten. A ratio says more than the raw count, so we add five combined values to the original 15.','Where a number is missing, we fill it with the middle value of its column.'],
-     fig:'<div class="wk-sum"><div><b>12</b>reads</div><em>÷</em><div><b>4</b>computers</div><em>=</em><div class="r"><b>3</b>reads per computer</div></div>'+cap('An example of one of the five new values.'),
+    {title:'Engineer new features',
+     what:'We added five features to the original 15 by combining existing ones. We filled missing values with the median of their column.',
+     why:'A raw count can mislead: many reads may be normal for a large operation and unusual for a small one. Ratios put traces of different sizes on equal terms.',
+     cap:'The five features we built',
+     fig:table(['New feature','How it is computed'],[['Duration per event','Average duration ÷ events'],['Reads per datanode','Reads ÷ datanodes'],['Writes per datanode','Writes ÷ datanodes'],['Remote calls per event','Remote calls ÷ events'],['Events and clients','Events × clients']]),
      code:'df[\'AVG_DURATION_PER_EVENT\'] = df[\'AVG_DURATION\'] / (df[\'NUM_EVENTS\'] + 1e-6)\ndf[\'READ_PER_DN\'] = df[\'READ_OPERATION\'] / (df[\'NUM_DATANODES\'] + 1e-6)\ndf[\'WRITE_PER_DN\'] = df[\'WRITE_OPERATION\'] / (df[\'NUM_DATANODES\'] + 1e-6)\ndf[\'RPC_PER_EVENT\'] = df[\'RPC_OPERATION\'] / (df[\'NUM_EVENTS\'] + 1e-6)\ndf[\'EVENTS_CLIENTS\'] = df[\'NUM_EVENTS\'] * df[\'NUM_CLIENTS\']\n\nimputer = SimpleImputer(strategy=\'median\')\nX = pd.DataFrame(imputer.fit_transform(X), columns=X.columns)'},
-    {tab:'Five samples',title:'Draw five different samples',
-     text:['One model can pick up the quirks of the records it saw. We train five, each on its own random sample of 45,000 records.','The samples can overlap, and each keeps the same mix of faults as the whole.'],
-     fig:'<div class="wk-groups">'+rep(5,function(g){return '<div>'+dots(4,24,function(i){var k=(i*[5,7,11,13,17][g]+g*3)%24;return k<17?'':k<22?'b':'c';})+'45,000</div>';})+'</div>'+cap('Same mix every time, different records.'),
-     code:'n_models = 5\nsubset_size = 45000  # ~1/3 of training data per model\nsss = StratifiedShuffleSplit(n_splits=n_models, train_size=subset_size, random_state=42)'},
-    {tab:'Rare faults',title:'Show rare faults more often',
-     text:['About 7 records in 10 are normal, and some faults hardly ever appear. A program could ignore them and still look good.','In each sample we repeat the rare faults until all 15 answers appear equally often.'],
-     fig:'<div class="wk-sub">Before</div>'+cols([100,20,3,2.6,2.5,2.4,2.4,2.3,2.3,2.2,1.6,1.1,1,.9,.4])+'<div class="wk-sub">After</div>'+cols(rep(15,function(){return '100,';}).split(',').slice(0,15))+cap('One bar per answer; the first is “no anomaly”. Approximate heights, from our slides.'),
+    {title:'Balance the classes',
+     what:'We drew five random samples of 45,000 traces, one per model. In each, we repeated the traces of rarer classes until all 15 were equally frequent (oversampling).',
+     why:'Normal traces and slowHDFS make up most of the data. Without balancing, a model could overlook the other 13 classes and still seem accurate.',
+     cap:'Traces per class, before and after oversampling',
+     fig:'<p class="cs-sub">Before</p>'+cols([100,20,2.6,2.3,2.3,2.2,2.2,2.2,2.2,2.2,1.6,1.1,1,.9,.3])+'<p class="cs-sub">After</p>'+cols([100,100,100,100,100,100,100,100,100,100,100,100,100,100,100])+'<div class="cs-key"><span><i class="hi"></i>No anomaly</span><span><i></i>The 14 faults</span></div>'+src('Approximate heights, read from our slides.'),
      code:'for cls in df_subset[\'target\'].unique():\n    df_cls = df_subset[df_subset[\'target\'] == cls]\n    if len(df_cls) < max_count:\n        df_cls_resampled = resample(df_cls, replace=True, n_samples=max_count, random_state=42+i)\n        df_list.append(df_cls_resampled)\n    else:\n        df_list.append(df_cls)'},
-    {tab:'The answer',title:'Average the five opinions',
-     text:['Each model builds 300 small trees in a row, and each tree corrects the mistakes of the ones before it. It then says how sure it is of every answer.','We average the five and keep the most likely fault. We did this for 30,001 new records, and the team finished 6th out of 15.'],
-     fig:bar('Model 1',82,'82%')+bar('Model 2',74,'74%')+bar('Model 3',88,'88%')+bar('Model 4',69,'69%')+bar('Model 5',87,'87%')+bar('Average',80,'80%','avg')+cap('An invented case: how sure each model is that the fault is killDN.'),
-     code:'# Inside the loop, once per model\nmodel.fit(X_balanced, y_balanced)\npred_probs += model.predict_proba(X_test)\n\n# After the loop: average, then keep the most likely fault\npred_probs /= n_models\ny_test_pred = le.inverse_transform(np.argmax(pred_probs, axis=1))'}
+    {title:'Train and combine five models',
+     what:'On each sample we trained a LightGBM model: 300 small trees built in sequence, each correcting the errors of the ones before. Every model gives a probability for all 15 classes. We averaged them and kept the highest.',
+     why:'Each model saw different traces, so the average depends less on the quirks of any one sample.',
+     cap:'From one trace to one fault',
+     fig:flow('<b>One trace</b>20 features',['Model 1','Model 2','Model 3','Model 4','Model 5'],'<b>Fault</b>highest average probability'),
+     code:'# Inside the loop, once per model\nmodel.fit(X_balanced, y_balanced)\npred_probs += model.predict_proba(X_test)\n\n# After the loop: average, then keep the most likely class\npred_probs /= n_models\ny_test_pred = le.inverse_transform(np.argmax(pred_probs, axis=1))'},
+    {title:'See what the model relied on',
+     what:'LightGBM counts how often it used each feature to make a decision. These are the ten it used most.',
+     whyTitle:'What it shows',
+     why:'Time is the strongest signal: four of the top five features measure duration. Two of the five features we built made the top ten, one of them in fourth place.',
+     cap:'Feature importance, top 10',
+     fig:'<div style="--w:186px;--wm:158px">'+[['Shortest duration',100],['Average children per node',86.3],['Average duration',80.8],['Duration per event',77.7,1],['Longest duration',75.2],['Most nodes per level',32.3],['Events',29.2],['Most children per node',28],['Events and clients',23.4,1],['Average nodes per level',23.1]].map(function(r){return bar(r[0],r[1],'',r[2]);}).join('')+'</div><div class="cs-key"><span><i class="hi"></i>Built by us</span><span><i></i>Original</span></div>'+src('Nodes and children describe the shape of a trace, drawn as a tree of events.'),
+     code:'model = LGBMClassifier(\n    n_estimators=300,\n    learning_rate=0.05,\n    num_leaves=32,\n    class_weight=\'balanced\',\n    subsample=0.8,\n    colsample_bytree=0.8,\n    random_state=42+i,\n    n_jobs=-1,\n    verbose=-1\n)'}
   ]];
 
   function render(){
-    var st=TASKS[task],s=st[step],last=step===st.length-1;
-    for(var i=0;i<tasks.length;i++)tasks[i].setAttribute('aria-pressed',i===task);
-    Array.prototype.forEach.call(list.querySelectorAll('button'),function(b,k){
-      b.textContent=st[k].tab;b.setAttribute('aria-label','Step '+(k+1)+': '+st[k].tab);b.className=k<=step?'done':'';
-      if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
-    });
-    stage.innerHTML='<div class="wk-stage wk-in"><div><p class="wk-count">Step '+(step+1)+' of '+st.length+'</p><h4 class="wk-title">'+s.title+'</h4>'+s.text.map(function(t){return '<p class="wk-text">'+t+'</p>';}).join('')+'</div><figure class="wk-fig">'+s.fig+'</figure></div>';
-    code.innerHTML=window.hiPython(s.code);code.scrollLeft=0;
-    prev.disabled=step===0&&task===0;
-    next.textContent=!last?'Next':task===0?'Go to Task 2':'Start again';
+    for(var i=0;i<tabs.length;i++)tabs[i].setAttribute('aria-pressed',i===task);
+    out.innerHTML=TASKS[task].map(function(s,i){return '<article class="cs-step"><div><h4>'+(i+1)+'. '+s.title+'</h4><h5>'+(s.whatTitle||'What we did')+'</h5><p>'+s.what+'</p><h5>'+(s.whyTitle||'Why')+'</h5><p>'+s.why+'</p></div><figure class="cs-fig"><figcaption>'+s.cap+'</figcaption>'+s.fig+'</figure><details class="cs-code"><summary>Python code</summary><pre tabindex="0">'+window.hiPython(s.code)+'</pre></details></article>';}).join('');
+    other.textContent=task===0?'Continue to Task 2':'Back to Task 1';
   }
-  function go(t,s){
-    task=t;step=s;render();
-    // On a phone the button sits below the picture: bring the new step back into view
-    var box=list.closest('.modal-body');if(!box)return;
-    var gap=list.getBoundingClientRect().top-box.getBoundingClientRect().top;
-    if(gap<0)box.scrollBy({top:gap-20});
-  }
-  function forward(){if(step<TASKS[task].length-1)go(task,step+1);else go(task===0?1:0,0);}
-  function back(){if(step>0)go(task,step-1);else if(task>0)go(0,TASKS[0].length-1);}
-
-  list.innerHTML=rep(5,function(){return '<li><button type="button"></button></li>';});
-  Array.prototype.forEach.call(list.querySelectorAll('button'),function(b,k){b.addEventListener('click',function(){go(task,k);});});
-  Array.prototype.forEach.call(tasks,function(b,k){b.addEventListener('click',function(){go(k,0);});});
-  next.addEventListener('click',forward);prev.addEventListener('click',back);
-  document.getElementById('walkthrough').addEventListener('keydown',function(e){
-    if(e.target===code||e.altKey||e.ctrlKey||e.metaKey)return;
-    if(e.key==='ArrowRight'&&!(task===1&&step===4)){e.preventDefault();forward();}
-    if(e.key==='ArrowLeft'){e.preventDefault();back();}
+  Array.prototype.forEach.call(tabs,function(b,k){b.addEventListener('click',function(){task=k;render();});});
+  other.addEventListener('click',function(){
+    task=1-task;render();
+    tabs[task].focus({preventScroll:true});tabs[task].scrollIntoView({block:'start'});
   });
   render();
 })();
