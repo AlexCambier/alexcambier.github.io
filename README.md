@@ -1,35 +1,44 @@
-# Alexandre Benjamin Cambier: portfolio
+# Portfolio
 
-Source of **[alexcambier.github.io](https://alexcambier.github.io)**. A static site: one page, no build step, published by GitHub Pages from `main`.
+The personal site of Alexandre Benjamin Cambier: AI and data science projects, experience and education.
+
+**[Visit alexcambier.github.io](https://alexcambier.github.io)**
+
+[![The home page of the portfolio](assets/preview.jpg)](https://alexcambier.github.io)
+
+## Projects
+
+| Project | What it is about | Files |
+| --- | --- | --- |
+| **Keeping LLMs Current** | Master's thesis: seven ways to help a language model answer questions about today | [separate repository](https://github.com/AlexCambier/seriea-agentic-search) |
+| **ITADATAhack 2025** | Two classifiers that predict the category and type of anomalies in HDFS logs, 6th out of 15 in a national hackathon | [slides](assets/projects/itadatahack-2025/slides.pdf) · [Python code](assets/projects/itadatahack-2025/code) |
+| **Bloomberg Data Pipeline** | Screening instruments on Bloomberg and checking the exported data with Excel VBA | [video](assets/projects/bloomberg-data-pipeline/demo.mp4) |
+| **Cloud Technologies** | A study of 100,000 particle collisions recorded at CERN | [slides](assets/projects/cloud-technologies/slides.pdf) |
+| **Fundamentals of Statistics** | Which audio features and genres go with popularity on Spotify | [slides](assets/projects/fundamentals-of-statistics/slides.pdf) · [R code](assets/projects/fundamentals-of-statistics/code) |
+| **Non-Relational Databases** | Moving the Netflix catalogue into MongoDB and exploring it with queries | [report](assets/projects/non-relational-databases/report.pdf) |
+| **Mobile Technologies** | Demo of a mobile app | [video](assets/projects/mobile-technologies/demo.mp4) |
 
 ## Structure
 
 ```text
-index.html                          the whole site: content, styles and scripts
+index.html              the content of the page
 assets/
-├── profile/                        portrait
-└── projects/
-    ├── bloomberg-data-pipeline/    demo video
-    ├── cloud-technologies/         slides
-    ├── fundamentals-of-statistics/ slides, R code
-    ├── itadatahack-2025/           slides, Python code
-    ├── mobile-technologies/        demo video
-    └── non-relational-databases/   report
+├── css/style.css       the design
+├── js/
+│   ├── main.js         navigation, animations and project windows
+│   ├── deck.js         viewer for slides and reports
+│   ├── code-viewer.js  viewer for the scripts
+│   └── itadatahack.js  ITADATAhack case study
+├── profile/            portrait
+└── projects/           one folder per project
 ```
 
-Every project folder uses the same names:
-
-| Name | Content |
-| --- | --- |
-| `slides.pdf`, `report.pdf` | the original document |
-| `slides/`, `pages/` | one image per page, shown by the viewer on the site |
-| `slides/thumbnails/` | the small previews under each slide |
-| `code/` | the scripts |
-| `demo.mp4` | the video |
-
-The thesis has its own repository: [seriea-agentic-search](https://github.com/AlexCambier/seriea-agentic-search).
+Inside each project folder, `slides.pdf` or `report.pdf` is the original document, `slides/` or `pages/` holds the
+images shown on the site, `code/` the scripts and `demo.mp4` the video.
 
 ## Run it locally
+
+Plain HTML, CSS and JavaScript, with nothing to install or build:
 
 ```bash
 python3 -m http.server 8000
